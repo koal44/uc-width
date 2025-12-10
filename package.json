@@ -1,0 +1,51 @@
+{
+  "name": "uc-width",
+  "version": "0.0.1",
+  "description": "Unicode string width calculator for monospaced terminals, aligned with jquast/wcwidth behavior.",
+  "keywords": [
+    "wcwidth",
+    "unicode",
+    "string width",
+    "monospaced",
+    "terminal",
+    "tty",
+    "east asian width",
+    "emoji"
+  ],
+  "author": "koal44",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koal44/uc-width.git"
+  },
+  "bugs": {
+    "url": "https://github.com/koal44/uc-width/issues"
+  },
+  "homepage": "https://github.com/koal44/uc-width#readme",
+  "main": "dist/uc-width.js",
+  "types": "dist/uc-width.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "gen-tables": "vite-node scripts/gen-uc-tables.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/uc-width.d.ts",
+      "default": "./dist/uc-width.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^5.6.1",
+    "@types/node": "^24.10.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.49.0",
+    "vite-node": "^5.2.0",
+    "vitest": "^4.0.15"
+  }
+}
