@@ -1,11 +1,16 @@
 import { Terminal } from '@xterm/xterm';
 import { ucWidth } from '../../src/uc-width';
+import { UcWidthProvider } from './addon/UcWidthProvider';
 
 const term = new Terminal({
   cols: 80,
   rows: 24,
   convertEol: true,
+  allowProposedApi: true,
 });
+
+term.unicode.register(new UcWidthProvider());
+term.unicode.activeVersion = '17';
 
 term.open(document.getElementById('terminal')!);
 

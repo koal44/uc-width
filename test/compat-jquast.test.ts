@@ -13,7 +13,7 @@
  */
 
 import { describe, expect, test } from 'vitest';
-import { ucWidth, type ucwOptions } from '../src/uc-width';
+import { ucWidth, type UcWidthOptions } from '../src/uc-width';
 import { EMOJI_ZWJ_SEQ_RANGES } from './gen/emoji-zwj-seq';
 import { EMOJI_VS16_SEQUENCES } from './gen/emoji-vs16-seq';
 import { hexToStr } from '../src/utils';
@@ -24,7 +24,7 @@ function repeat<T>(pattern: T[], times: number): T[] {
   return out;
 }
 
-function widthArray(str: string, opts?: ucwOptions): number[] {
+function widthArray(str: string, opts?: Partial<UcWidthOptions>): number[] {
   return [... str].map((ch) => ucWidth(ch, opts));
 }
 
@@ -61,7 +61,7 @@ describe('wcWidth compatibility with JQuast', () => {
 
   test('test_control_c0_width_negative_1', () => {
     const phrase = '\x1b[0m';
-    const opts: ucwOptions = { control: -1 };
+    const opts: Partial<UcWidthOptions> = { control: -1 };
     expect(widthArray(phrase, opts)).toEqual([-1, 1, 1, 1]);
     expect(ucWidth(phrase, opts)).toBe(-1);
   });
