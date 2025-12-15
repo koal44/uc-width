@@ -1,0 +1,1520 @@
+datetime: 2025-12-15 08:01:00 UTC
+height: 36
+python_version: 3.13.2
+seconds_elapsed: 45.708049516000756
+session_arguments:
+  limit_codepoints: 200
+  limit_errors: 50
+  limit_words: 200
+  quick: false
+  stream: stderr
+software_name: xterm.js
+software_version: 5.5.0+UC17
+system: Linux
+terminal_results: {}
+test_results:
+  emoji_vs15_results:
+    9.0.0:
+      codepoints_per_second: 990.139203667988
+      failed_codepoints:
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u231a\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u231b\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u23e9\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u23ea\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u23eb\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u23ec\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u23f0\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u23f3\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u25fd\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u25fe\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2614\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2615\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2648\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2649\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u264a\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u264b\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u264c\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u264d\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u264e\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u264f\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2650\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2651\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2652\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2653\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u267f\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2693\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26a1\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26aa\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26ab\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26bd\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26be\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26c4\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26c5\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26ce\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26d4\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26ea\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26f2\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26f3\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26f5\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26fa\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u26fd\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2705\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u270a\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u270b\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2728\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u274c\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u274e\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2753\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2754\ufe0e
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchar: \u2755\ufe0e
+      n_errors: 50
+      n_total: 50
+      pct_success: 0.0
+      seconds_elapsed: 0.05049795000013546
+  emoji_vs16_results:
+    9.0.0:
+      codepoints_per_second: 796.8393272476418
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.2509916279996105
+  emoji_zwj_results:
+    '11.0':
+      codepoints_per_second: 415.02573026464285
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 73
+      pct_success: 100.0
+      seconds_elapsed: 0.17589270899770781
+    '12.0':
+      codepoints_per_second: 490.3816864406154
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 112
+      pct_success: 100.0
+      seconds_elapsed: 0.22839352099981625
+    '12.1':
+      codepoints_per_second: 605.716452326081
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 165
+      pct_success: 100.0
+      seconds_elapsed: 0.272404685998481
+    '13.0':
+      codepoints_per_second: 1059.563309948875
+      failed_codepoints:
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3f3\ufe0f\u200d\u26a7\ufe0f
+      n_errors: 1
+      n_total: 51
+      pct_success: 98.0392156862745
+      seconds_elapsed: 0.04813303699847893
+    '13.1':
+      codepoints_per_second: 1222.2318697598748
+      failed_codepoints:
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fe
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fc
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fc
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fe\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fe
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fe\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fe\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fe
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3fe\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fc
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fe
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\U0001f3ff\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f469\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fb\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fc
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f469\U0001f3fc
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fc
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fc\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3fc
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f469\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468\U0001f3ff
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3fb
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3fd
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fd\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469\U0001f3ff
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\U0001f3fe\u200d\u2764\ufe0f\u200d\U0001f468\U0001f3fe
+      n_errors: 50
+      n_total: 50
+      pct_success: 0.0
+      seconds_elapsed: 0.04090876799818943
+    '14.0':
+      codepoints_per_second: 1300.0876648958003
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 20
+      pct_success: 100.0
+      seconds_elapsed: 0.015383578000182752
+    '15.0':
+      codepoints_per_second: 735.1951908453722
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 1
+      pct_success: 100.0
+      seconds_elapsed: 0.0013601829996332526
+    '15.1':
+      codepoints_per_second: 539.2382207388977
+      failed_codepoints:
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fb\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fb\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fc\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fc\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fd\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fd\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fe\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3fe\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3ff\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f3c3\U0001f3ff\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fb\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fb\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fc\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fc\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fd\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fd\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fe\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3fe\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3ff\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f6b6\U0001f3ff\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fb\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fb\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fc\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fc\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fd\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fd\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fe\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3fe\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3ff\u200d\u2640\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f9ce\U0001f3ff\u200d\u2642\ufe0f\u200d\u27a1\ufe0f
+      - measured_by_terminal: 4
+        measured_by_wcwidth: 2
+        wchar: \u26d3\ufe0f\u200d\U0001f4a5
+      n_errors: 37
+      n_total: 109
+      pct_success: 66.05504587155964
+      seconds_elapsed: 0.20213700699969195
+    '17.0':
+      codepoints_per_second: 1062.466734599955
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 130
+      pct_success: 100.0
+      seconds_elapsed: 0.122356771997147
+    '2.0':
+      codepoints_per_second: 950.2775890104994
+      failed_codepoints:
+      - measured_by_terminal: 4
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\u200d\u2764\ufe0f\u200d\U0001f468
+      - measured_by_terminal: 6
+        measured_by_wcwidth: 2
+        wchar: \U0001f468\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468
+      - measured_by_terminal: 4
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\u200d\u2764\ufe0f\u200d\U0001f468
+      - measured_by_terminal: 4
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\u200d\u2764\ufe0f\u200d\U0001f469
+      - measured_by_terminal: 6
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f468
+      - measured_by_terminal: 6
+        measured_by_wcwidth: 2
+        wchar: \U0001f469\u200d\u2764\ufe0f\u200d\U0001f48b\u200d\U0001f469
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 2
+        wchar: \U0001f441\ufe0f\u200d\U0001f5e8\ufe0f
+      n_errors: 7
+      n_total: 22
+      pct_success: 68.18181818181817
+      seconds_elapsed: 0.023151130000769626
+    '4.0':
+      codepoints_per_second: 606.7995739371148
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32959812199987937
+    '5.0':
+      codepoints_per_second: 512.0278779140225
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 100
+      pct_success: 100.0
+      seconds_elapsed: 0.19530186599877197
+  emoji_zwj_version: '17.0'
+  language_results:
+    (Jinan):
+      codepoints_per_second: 554.3299151769668
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.36079597099887906
+    (Yeonbyeon):
+      codepoints_per_second: 567.7615294866342
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35226056999817956
+    Aja:
+      codepoints_per_second: 639.556712496275
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3127165990008507
+    Amarakaeri:
+      codepoints_per_second: 626.8015078469673
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.31908027899771696
+    Arabic, Standard:
+      codepoints_per_second: 683.1800181131626
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.2927486090011371
+    Assyrian Neo-Aramaic:
+      codepoints_per_second: 465.40163412747256
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.42973635100133833
+    Baatonum:
+      codepoints_per_second: 626.6816689235865
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3191412960004527
+    Bamun:
+      codepoints_per_second: 657.3332596311775
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.30425966900293133
+    Belanda Viri:
+      codepoints_per_second: 618.5395725864456
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32334228699983214
+    Bengali:
+      codepoints_per_second: 512.5683607291031
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.390191856000456
+    Bhojpuri:
+      codepoints_per_second: 589.9008392338377
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.33904003299903707
+    Bora:
+      codepoints_per_second: 577.0544600160682
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.34658773800038034
+    Burmese:
+      codepoints_per_second: 484.5468265477859
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.41275680500257295
+    Catalan (2):
+      codepoints_per_second: 646.4366932318347
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.30938837800204055
+    Chakma:
+      codepoints_per_second: 559.0241029073494
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3577663269970799
+    Chickasaw:
+      codepoints_per_second: 661.0137082804765
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.30256558600012795
+    Chinantec, Chiltepec:
+      codepoints_per_second: 629.5887180199501
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3176677000010386
+    Chinese, Gan:
+      codepoints_per_second: 554.2904061822617
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.36082168799839565
+    Chinese, Hakka:
+      codepoints_per_second: 571.3299027513093
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3500604450018727
+    Chinese, Jinyu:
+      codepoints_per_second: 557.1714968342882
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35895590699874447
+    Chinese, Mandarin (Beijing):
+      codepoints_per_second: 499.70064932980125
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.40023962399936863
+    Chinese, Mandarin (Guiyang):
+      codepoints_per_second: 493.80483563726733
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.4050183100007416
+    Chinese, Mandarin (Harbin):
+      codepoints_per_second: 539.4062377374564
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3707780630029447
+    Chinese, Mandarin (Nanjing):
+      codepoints_per_second: 559.337666344113
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35756576399944606
+    Chinese, Mandarin (Simplified):
+      codepoints_per_second: 550.1562548283347
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.36353308400066453
+    Chinese, Mandarin (Tianjin):
+      codepoints_per_second: 537.9980620305765
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3717485509987455
+    Chinese, Mandarin (Traditional):
+      codepoints_per_second: 547.96666475349
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3649857060008799
+    Chinese, Min Nan:
+      codepoints_per_second: 519.0703137169701
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3853042539994931
+    Chinese, Wu:
+      codepoints_per_second: 553.0067352248772
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.36165924799934146
+    Chinese, Xiang:
+      codepoints_per_second: 553.7521754593485
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3611723959984374
+    Chinese, Yue:
+      codepoints_per_second: 551.929658263263
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.36236501700113877
+    Colorado:
+      codepoints_per_second: 542.8497087618789
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3684260980007821
+    Dagaare, Southern:
+      codepoints_per_second: 614.5032267887043
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32546615100000054
+    Dangme:
+      codepoints_per_second: 624.9141172693878
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3200439780011948
+    Dari:
+      codepoints_per_second: 615.059298221466
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32517189899954246
+    Dendi:
+      codepoints_per_second: 587.192067971025
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3406040559966641
+    Dinka, Northeastern:
+      codepoints_per_second: 615.0018514761874
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32520227300119586
+    Ditammari:
+      codepoints_per_second: 570.9609772274612
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3502866359995096
+    Dzongkha:
+      codepoints_per_second: 374.56517080366
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.5339524750015698
+    Evenki:
+      codepoints_per_second: 527.7741642104259
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.37894996300019557
+    Farsi, Western:
+      codepoints_per_second: 593.0185767216307
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3372575630019128
+    Fon:
+      codepoints_per_second: 506.67384582743904
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.39473124900177936
+    French (Welche):
+      codepoints_per_second: 633.653769936956
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3156297799978347
+    Fur:
+      codepoints_per_second: 525.6262968698735
+      failed:
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 5
+        wchars: \u0331\u0301ld\u0268\ua78c\u014b
+      n_errors: 1
+      n_total: 201
+      pct_success: 99.50248756218906
+      seconds_elapsed: 0.38240095900255255
+    Ga:
+      codepoints_per_second: 617.3636515008818
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3239581720008573
+    Gen:
+      codepoints_per_second: 613.0625607638748
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32623098000112805
+    Gilyak:
+      codepoints_per_second: 582.8382768139882
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.34314836200064747
+    Gujarati:
+      codepoints_per_second: 389.22100836524703
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.5138468779987306
+    Gumuz:
+      codepoints_per_second: 604.612370718374
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3307904530011001
+    Hindi:
+      codepoints_per_second: 582.5721988696292
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.34330508800121606
+    Japanese:
+      codepoints_per_second: 545.1331027625673
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.36688287500146544
+    Japanese (Osaka):
+      codepoints_per_second: 550.7842386811242
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3631185970007209
+    Japanese (Tokyo):
+      codepoints_per_second: 561.9842542267777
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35588185700180475
+    Javanese (Javanese):
+      codepoints_per_second: 573.146376272986
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3489509979990544
+    Kabyle:
+      codepoints_per_second: 639.8405292152022
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.31257788600123604
+    Kannada:
+      codepoints_per_second: 518.4641049456922
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3857547669977066
+    Khmer, Central:
+      codepoints_per_second: 506.6186612380257
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.39477424600045197
+    "Kh\xFCn":
+      codepoints_per_second: 398.0200120342507
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.5024872970025172
+    Korean:
+      codepoints_per_second: 605.1590620949314
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3304916220004088
+    Lamnso':
+      codepoints_per_second: 587.1699278189212
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.34061689900045167
+    Lao:
+      codepoints_per_second: 513.1230567548852
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.38977005099877715
+    Lingala (tones):
+      codepoints_per_second: 612.8442177051301
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3263472090002324
+    Magahi:
+      codepoints_per_second: 488.720666675977
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.409231721998367
+    Maithili:
+      codepoints_per_second: 533.0646133276905
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.37518903900127043
+    Malayalam:
+      codepoints_per_second: 406390.9018130121
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.000492137001856463
+    Maldivian:
+      codepoints_per_second: 441.31154047251124
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.453194584002631
+    Maori (2):
+      codepoints_per_second: 668.9388020364539
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.29898101200160454
+    Marathi:
+      codepoints_per_second: 510.9087629687382
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.39145932600149536
+    Mazahua Central:
+      codepoints_per_second: 613.4448461568192
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32602767999924254
+    Mirandese:
+      codepoints_per_second: 665.6560033768524
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3004554889994324
+    "Mixtec, Metlat\xF3noc":
+      codepoints_per_second: 627.2119098451125
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.31887149599788245
+    Mon:
+      codepoints_per_second: 498.16537151629257
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.40147310799875413
+    Mongolian, Halh (Mongolian):
+      codepoints_per_second: 584.3666411103417
+      failed: []
+      n_errors: 0
+      n_total: 33
+      pct_success: 100.0
+      seconds_elapsed: 0.05647139600114315
+    "M\xF2or\xE9":
+      codepoints_per_second: 632.8540950786397
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3160286099991936
+    Nanai:
+      codepoints_per_second: 582.4893043938841
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3433539439974993
+    Navajo:
+      codepoints_per_second: 644.8116193802201
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.31016810800065286
+    Nepali:
+      codepoints_per_second: 522.7684055100777
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.38257859100122005
+    Nuosu:
+      codepoints_per_second: 535.0371827836261
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.37380579599994235
+    Orok:
+      codepoints_per_second: 614.4316847782871
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3255040469994128
+    Otomi, Mezquital:
+      codepoints_per_second: 622.342910831194
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.32136623800033703
+    Panjabi, Eastern:
+      codepoints_per_second: 547.1752863801499
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3655135839981085
+    Panjabi, Western:
+      codepoints_per_second: 566.5984363165705
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3529836779998732
+    Pashto, Northern:
+      codepoints_per_second: 565.1181489396649
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35390829400057555
+    Picard:
+      codepoints_per_second: 581.833911219529
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.343740707001416
+    Pular (Adlam):
+      codepoints_per_second: 411.7783150359083
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.4856982329984021
+    Saint Lucian Creole French:
+      codepoints_per_second: 665.3513513265468
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3005930619983701
+    Sanskrit:
+      codepoints_per_second: 512.1191092331292
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3905341480021889
+    Sanskrit (Grantha):
+      codepoints_per_second: 410.7381213985406
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.48692826299884473
+    Secoya:
+      codepoints_per_second: 557.1467605105096
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35897184400164406
+    Seraiki:
+      codepoints_per_second: 562.856031240194
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3553306510002585
+    Shan:
+      codepoints_per_second: 428.56557283520357
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.46667304299990064
+    Shipibo-Conibo:
+      codepoints_per_second: 557.5991269274559
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3586806189996423
+    Sinhala:
+      codepoints_per_second: 458.8825243209616
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.435841395999887
+    Siona:
+      codepoints_per_second: 584.6976429393517
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.342057133999333
+    South Azerbaijani:
+      codepoints_per_second: 629.5049716740303
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.31770996100021875
+    Tagalog (Tagalog):
+      codepoints_per_second: 551.5608513608103
+      failed: []
+      n_errors: 0
+      n_total: 31
+      pct_success: 100.0
+      seconds_elapsed: 0.05620413400174584
+    Tai Dam:
+      codepoints_per_second: 500.248002950586
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3998016959994857
+    Tamang, Eastern:
+      codepoints_per_second: 558.8566458842233
+      failed: []
+      n_errors: 0
+      n_total: 45
+      pct_success: 100.0
+      seconds_elapsed: 0.08052154399774736
+    Tamazight, Central Atlas:
+      codepoints_per_second: 659.6478181880183
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.30319208899891237
+    Tamil:
+      codepoints_per_second: 459.21104713413905
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.43552959199951147
+    Tamil (Sri Lanka):
+      codepoints_per_second: 410.49366717488834
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.48721823500090977
+    Telugu:
+      codepoints_per_second: 512.1491942195687
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3905112070024188
+    Tem:
+      codepoints_per_second: 605.5957214254183
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.33025332399847684
+    Thai:
+      codepoints_per_second: 524.7019595151281
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.38116876899948693
+    Thai (2):
+      codepoints_per_second: 461.1245405434263
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.4337223080001422
+    Tibetan, Central:
+      codepoints_per_second: 579.0203705446532
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3454109910016996
+    Ticuna:
+      codepoints_per_second: 621.0254969831733
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.3220479689989588
+    Uduk:
+      codepoints_per_second: 670.0458620531203
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.2984870310028782
+    Urdu:
+      codepoints_per_second: 669.4368295694987
+      failed:
+      - measured_by_terminal: 6
+        measured_by_wcwidth: 5
+        wchars: \u0601\u06f1\u06f9\u06f4\u06f8\u0621
+      n_errors: 1
+      n_total: 201
+      pct_success: 99.50248756218906
+      seconds_elapsed: 0.3002523780014599
+    Urdu (2):
+      codepoints_per_second: 695.7142021829512
+      failed:
+      - measured_by_terminal: 6
+        measured_by_wcwidth: 5
+        wchars: \u0601\u06f1\u06f9\u06f4\u06f8\u0621
+      n_errors: 1
+      n_total: 201
+      pct_success: 99.50248756218906
+      seconds_elapsed: 0.2889117390004685
+    Veps:
+      codepoints_per_second: 584.390969223559
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.34223663699958706
+    Vietnamese:
+      codepoints_per_second: 628.4968504149455
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.31821957400097745
+    Vietnamese (Han nom):
+      codepoints_per_second: 584.7260820502938
+      failed: []
+      n_errors: 0
+      n_total: 199
+      pct_success: 100.0
+      seconds_elapsed: 0.34033029500278644
+    Waama:
+      codepoints_per_second: 532.8626337455539
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.37533125299887615
+    "Yanesha\u02BC":
+      codepoints_per_second: 630.9671730303783
+      failed:
+      - measured_by_terminal: 9
+        measured_by_wcwidth: 8
+        wchars: \u0303allohuen
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 4
+        wchars: \u0303e'\xf1e
+      - measured_by_terminal: 1
+        measured_by_wcwidth: 0
+        wchars: \u0303
+      - measured_by_terminal: 3
+        measured_by_wcwidth: 2
+        wchars: \u0303a\xf1
+      - measured_by_terminal: 9
+        measured_by_wcwidth: 8
+        wchars: \u0303Asamblea
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 4
+        wchars: \u0303e'\xf1e
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 4
+        wchars: \u0303atet
+      - measured_by_terminal: 7
+        measured_by_wcwidth: 6
+        wchars: \u0303anaret
+      - measured_by_terminal: 10
+        measured_by_wcwidth: 9
+        wchars: \u0303derechos;
+      - measured_by_terminal: 10
+        measured_by_wcwidth: 9
+        wchars: \u0303orrtatene
+      - measured_by_terminal: 1
+        measured_by_wcwidth: 0
+        wchars: \u0303
+      - measured_by_terminal: 1
+        measured_by_wcwidth: 0
+        wchars: \u0303
+      - measured_by_terminal: 5
+        measured_by_wcwidth: 4
+        wchars: \u0303cha'
+      - measured_by_terminal: 9
+        measured_by_wcwidth: 8
+        wchars: \u0303yeyc\u0308hena
+      - measured_by_terminal: 1
+        measured_by_wcwidth: 0
+        wchars: \u0303
+      - measured_by_terminal: 1
+        measured_by_wcwidth: 0
+        wchars: \u0303
+      n_errors: 16
+      n_total: 216
+      pct_success: 92.5925925925926
+      seconds_elapsed: 0.34233159700306715
+    Yiddish, Eastern:
+      codepoints_per_second: 589.2764060159818
+      failed:
+      - measured_by_terminal: 2
+        measured_by_wcwidth: 1
+        wchars: \u202eA\u202c
+      n_errors: 1
+      n_total: 201
+      pct_success: 99.50248756218906
+      seconds_elapsed: 0.3410962969974207
+    Yoruba:
+      codepoints_per_second: 566.3045684116945
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.35316684899953543
+    "\xC9w\xE9":
+      codepoints_per_second: 402.1349367933675
+      failed: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.4973454969986051
+  unicode_wide_results:
+    10.0.0:
+      codepoints_per_second: 1192.9441006893717
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.16765244899943355
+    11.0.0:
+      codepoints_per_second: 634.1949403137448
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 72
+      pct_success: 100.0
+      seconds_elapsed: 0.11352976099806256
+    12.0.0:
+      codepoints_per_second: 872.1505850750086
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 76
+      pct_success: 100.0
+      seconds_elapsed: 0.08714091499859933
+    12.1.0:
+      codepoints_per_second: 631.2856323819346
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 1
+      pct_success: 100.0
+      seconds_elapsed: 0.001584068999363808
+    13.0.0:
+      codepoints_per_second: 1148.9012233229223
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.17407936900053755
+    14.0.0:
+      codepoints_per_second: 1166.4248494346662
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 54
+      pct_success: 100.0
+      seconds_elapsed: 0.046295310003188206
+    15.0.0:
+      codepoints_per_second: 1182.7949993796008
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 22
+      pct_success: 100.0
+      seconds_elapsed: 0.018600011000671657
+    15.1.0:
+      codepoints_per_second: 1168.978672627181
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 5
+      pct_success: 100.0
+      seconds_elapsed: 0.004277238000213401
+    16.0.0:
+      codepoints_per_second: 1231.358644948655
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 198
+      pct_success: 100.0
+      seconds_elapsed: 0.16079799399813055
+    17.0.0:
+      codepoints_per_second: 1083.074519899222
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 157
+      pct_success: 100.0
+      seconds_elapsed: 0.144957708002039
+    9.0.0:
+      codepoints_per_second: 1066.4923989711708
+      failed_codepoints: []
+      n_errors: 0
+      n_total: 200
+      pct_success: 100.0
+      seconds_elapsed: 0.1875306379988615
+  unicode_wide_version: 17.0.0
+wcwidth_version: 0.2.14
+width: 169

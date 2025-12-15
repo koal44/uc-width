@@ -1,0 +1,44 @@
+html,
+body { margin: 0; padding: 0; height: 100%; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+#top-bar {
+  padding: 0.5rem 1rem;
+  background: #222;
+  color: #f5f5f5;
+  margin-bottom: 1em;
+}
+
+#title {
+  font-weight: 600;
+  margin-right: 3em;
+}
+
+#unicode-label {
+  margin-right: 3em;
+}
+
+#ucs-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#languages-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  user-select: none;
+  cursor: pointer;
+}
+
+#terminal-container {
+  background: #000;
+  padding: 0.5em;
+  margin: 0 0.75em;
+  height: 80vh;
+}

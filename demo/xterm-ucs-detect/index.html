@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>xterm.js + uc-width / ucs-detect</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header id="top-bar">
+      <span id="title">xterm.js + uc-width / ucs-detect</span>
+
+      <label id="unicode-label">
+        Unicode:
+        <select id="unicode-select">
+          <option value="6">6 (default)</option>
+          <option value="11">11</option>
+          <option value="15-graphemes">15-graphemes</option>
+          <option value="17">17 (uc-width)</option>
+        </select>
+      </label>
+
+      <div id="ucs-controls">
+        <label id="languages-label" title="Include language tests (slower)">
+          <input id="languages-checkbox" type="checkbox" />
+          Languages
+        </label>
+
+        <button id="run-ucs-detect">Run ucs-detect</button>
+      </div>
+
+    </header>
+
+    <div id="terminal-container"></div>
+
+    <script type="module" src="/client.ts"></script>
+  </body>
+</html>

@@ -28,7 +28,10 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "gen-tables": "vite-node scripts/gen-uc-tables.ts",
-    "xterm-demo": "vite --config demo/xterm/vite.config.ts"
+    "xterm-demo": "vite --config demo/xterm/vite.config.ts",
+    "xterm-detect-server": "vite-node demo/xterm-ucs-detect/server.ts",
+    "xterm-detect-client": "vite --config demo/xterm-ucs-detect/vite.config.ts",
+    "xterm-detect": "concurrently \"npm run xterm-detect-server\" \"npm run xterm-detect-client\""
   },
   "exports": {
     ".": {
@@ -42,9 +45,19 @@
   "type": "module",
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.6.1",
+    "@types/express": "^5.0.6",
+    "@types/express-ws": "^3.0.6",
     "@types/node": "^24.10.2",
+    "@xterm/addon-attach": "^0.11.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-ligatures": "^0.9.0",
+    "@xterm/addon-unicode11": "^0.8.0",
     "@xterm/xterm": "^5.5.0",
+    "concurrently": "^9.2.1",
     "eslint": "^9.39.1",
+    "express": "^5.2.1",
+    "express-ws": "^5.0.2",
+    "node-pty": "^1.1.0-beta40",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.49.0",
     "vite-node": "^5.2.0",
