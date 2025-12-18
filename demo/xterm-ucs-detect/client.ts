@@ -209,7 +209,7 @@ function makeBanner(): string {
     '',
     'Perf:',
     '  - Windows + Languages: ~30–60 min.',
-    '  - Linux: often much faster (~60×).',
+    '  - Linux: often much faster (~120x).',
     '',
     'https://github.com/jquast/ucs-detect',
     '',

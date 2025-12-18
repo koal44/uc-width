@@ -1,12 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { UC_WIDTH_DEFAULTS, ucWidthStep } from '../src/uc-width';
+import { UC_WIDTH_DEFAULTS, ucWidthStep, type UcWidthStepState } from '../src/uc-width';
 import { UnicodeService } from '../demo/xterm/addon/UnicodeService';
 import { createStateValue, extractState } from '../demo/xterm/addon/UcWidthProvider';
 
-
 describe('UcWidthProvider state packing', () => {
   it('round-trips UcWidthState through UnicodeService bits', () => {
-    const state = { base: 0x1F9DF, baseWidth: 2 as 0 | 1 | 2, pendingZwj: true }; // random high CP
+    const state: UcWidthStepState = { base: 0x1F9DF, clusterWidth: 2, pendingZwj: true }; // random high CP
     const value = UnicodeService.createPropertyValue(createStateValue(state), 1, false);
     const recovered = extractState(value);
 
@@ -20,15 +19,16 @@ describe('UcWidthProvider state packing', () => {
     for (const ch of seq) {
       const cp = ch.codePointAt(0)!;
       const prev = extractState(packed);
-      const { state, clusterWidth, shouldJoin } = ucWidthStep(cp, prev, UC_WIDTH_DEFAULTS);
+      const { state, shouldJoin } = ucWidthStep(cp, prev, UC_WIDTH_DEFAULTS);
 
       packed = UnicodeService.createPropertyValue(
         createStateValue(state),
-        clusterWidth,
+        state.clusterWidth,
         shouldJoin
       );
     }
 
-    expect(extractState(packed)).toEqual({ base: 97, baseWidth: 1, pendingZwj: false });
+    const expectedState: UcWidthStepState = { base: 97, clusterWidth: 1, pendingZwj: false };
+    expect(extractState(packed)).toEqual(expectedState);
   });
 });

@@ -10,7 +10,7 @@ import {
 type Step = UcWidthStepResult & { cp: number; };
 
 function runSteps(str: string, opts: UcWidthOptions = UC_WIDTH_DEFAULTS): Step[] {
-  let state: UcWidthStepState = { base: 0, baseWidth: 0, pendingZwj: false };
+  let state: UcWidthStepState = { base: 0, clusterWidth: 0, pendingZwj: false };
   const out: Step[] = [];
 
   for (const ch of str) {
@@ -29,11 +29,10 @@ function summarizeSteps(str: string, opts: UcWidthOptions = UC_WIDTH_DEFAULTS) {
 
   return {
     cpWidths: steps.map((r) => r.cpWidth),
-    clusterWidths: steps.map((r) => r.clusterWidth),
+    clusterWidths: steps.map((r) => r.state.clusterWidth),
     shouldJoins: steps.map((r) => r.shouldJoin),
     bases: steps.map((r) => r.state.base),
     basesExist: steps.map((r) => r.state.base !== 0),
-    baseWidths: steps.map((r) => r.state.baseWidth),
   };
 }
 
@@ -129,7 +128,7 @@ describe('ucWidthStep()', () => {
   it('emoji VS16 (FE0F) decorates the base and may widen the cluster', () => {
     const s = summarizeSteps('\u2764\uFE0F'); // HEAVY BLACK HEART + VS16
 
-    expect(s.cpWidths).toEqual([1, 1]);
+    expect(s.cpWidths).toEqual([1, 0]);
     expect(s.shouldJoins).toEqual([false, true]);
     expect(s.clusterWidths).toEqual([1, 2]);
   });
@@ -172,6 +171,32 @@ describe('ucWidthStep()', () => {
     expect(s.cpWidths).toEqual([2, 0]);
     expect(s.clusterWidths).toEqual([2, 2]);
     expect(s.shouldJoins).toEqual([false, true]);
+  });
+
+  it('FE0E on a wide base must not collapse width to 1', () => {
+    const s = summarizeSteps('界\uFE0E'); // CJK wide + VS15
+
+    expect(s.cpWidths).toEqual([2, 0]);
+    expect(s.clusterWidths).toEqual([2, 2]);
+    expect(s.shouldJoins).toEqual([false, true]);
+  });
+
+  it('orphan FE0E/FE0F is inert', () => {
+    expect(runSteps('\uFE0E')[0]).toMatchObject({ cpWidth: 0, shouldJoin: false, state: { clusterWidth: 0, base: 0 } });
+    expect(runSteps('\uFE0F')[0]).toMatchObject({ cpWidth: 0, shouldJoin: false, state: { clusterWidth: 0, base: 0 } });
+  });
+
+  it('ZWJ causes following base to be treated as decoration', () => {
+    const s = summarizeSteps('a\u200D\u2764\uFE0F'); // a + ZWJ + heart + VS16
+    expect(s.clusterWidths).toEqual([1, 1, 1, 1]);
+  });
+
+  it('VS15 is configurable and does not have to narrow emoji', () => {
+    const s = summarizeSteps('\u{1F408}\uFE0E', { ...UC_WIDTH_DEFAULTS, vs15: 2 }); // CAT + VS15
+
+    expect(s.cpWidths).toEqual([2, 0]);
+    expect(s.shouldJoins).toEqual([false, true]);
+    expect(s.clusterWidths).toEqual([2, 2]); // stays wide
   });
 
 });

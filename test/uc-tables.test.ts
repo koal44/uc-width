@@ -8,7 +8,8 @@ describe('unicode width tables', () => {
     { name: 'ZW_MARK_RANGES',         ranges: UC.ZW_MARK_RANGES },
     { name: 'EAW_WIDE_FULL_RANGES',   ranges: UC.EAW_WIDE_FULL_RANGES },
     { name: 'EAW_AMBIGUOUS_RANGES',   ranges: UC.EAW_AMBIGUOUS_RANGES },
-    { name: 'EMOJI_VARIATION_RANGES', ranges: UC.EMOJI_VARIATION_RANGES },
+    { name: 'EMOJI_V16_RANGES',       ranges: UC.EMOJI_V16_RANGES },
+    { name: 'EMOJI_V15_RANGES',       ranges: UC.EMOJI_V15_RANGES },
   ];
 
   it('consists primarily of disjoint tables', () => {
@@ -19,7 +20,8 @@ describe('unicode width tables', () => {
 
         // skip known non-disjoint cases
         const allowedDisjoint = [
-          ['EMOJI_VARIATION_RANGES', 'EAW_AMBIGUOUS_RANGES'],
+          ['EMOJI_V16_RANGES', 'EAW_AMBIGUOUS_RANGES'],
+          ['EMOJI_V15_RANGES', 'EAW_WIDE_FULL_RANGES'],
         ];
 
         if (allowedDisjoint.some(([n1, n2]) => (ti.name === n1 && tj.name === n2) || (ti.name === n2 && tj.name === n1))) {

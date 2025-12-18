@@ -91,12 +91,27 @@ const tableSpecs: Record<string, TableSpec> = {
       if (!seq) return null;
       return { start: seq[0], end: seq[0] };
     },
-    name: 'EMOJI_VARIATION_RANGES',
+    name: 'EMOJI_V16_RANGES',
     comment: 'Base code points that participate in emoji presentation sequences (VS16=FE0F)',
     exclude: () => {
       // VS16 emoji should only widen narrow bases, so exclude W/F bases.
       if (!tableSpecs.eawWideFull.generated) throw new Error('eawWideFull.generated is not yet populated');
       return tableSpecs.eawWideFull.generated;
+    },
+  },
+
+  emojiVS15: {
+    url: EMOJI_VS_SEQ_URL,
+    parser: (line) => {
+      const seq = parseLine(line, (cpField, _fields, _comment) => cpField.endsWith(' FE0E'), true);
+      if (!seq) return null;
+      return { start: seq[0], end: seq[0] };
+    },
+    name: 'EMOJI_V15_RANGES',
+    comment: 'Base code points that participate in text presentation sequences (VS15=FE0E)',
+    exclude: () => {
+      if (!tableSpecs.emojiVS16.generated) throw new Error('emojiVS16.generated is not yet populated');
+      return tableSpecs.emojiVS16.generated;
     },
   },
 };
