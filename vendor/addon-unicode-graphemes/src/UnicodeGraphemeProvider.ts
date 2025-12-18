@@ -4,7 +4,7 @@
  */
 
 import { type IUnicodeVersionProvider } from '@xterm/xterm';
-import { UnicodeService } from '../../../demo/xterm/addon/UnicodeService';
+import { UnicodeService } from '../../../demo/_addon/UnicodeService';
 import * as UC from './third-party/UnicodeProperties';
 
 export class UnicodeGraphemeProvider implements IUnicodeVersionProvider {

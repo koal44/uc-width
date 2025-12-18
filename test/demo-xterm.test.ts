@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { UC_WIDTH_DEFAULTS, ucWidthStep, type UcWidthStepState } from '../src/uc-width';
-import { UnicodeService } from '../demo/xterm/addon/UnicodeService';
-import { createStateValue, extractState } from '../demo/xterm/addon/UcWidthProvider';
+import { UnicodeService } from '../demo/_addon/UnicodeService';
+import { createStateValue, extractState } from '../demo/_addon/UcWidthProvider';
 
 describe('UcWidthProvider state packing', () => {
   it('round-trips UcWidthState through UnicodeService bits', () => {

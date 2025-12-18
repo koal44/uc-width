@@ -1,5 +1,5 @@
 import { type IUnicodeVersionProvider } from '@xterm/xterm';
-import { ucWidthStep, type UcWidthOptionsCtrl0, type UcWidthStepState } from '../../../src/uc-width';
+import { ucWidthStep, type UcWidthOptionsCtrl0, type UcWidthStepState } from '../../src/uc-width';
 import { UnicodeService } from './UnicodeService';
 
 export class UcWidthProvider implements IUnicodeVersionProvider {
