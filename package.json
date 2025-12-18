@@ -28,10 +28,7 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "gen-tables": "vite-node scripts/gen-uc-tables.ts",
-    "xterm-demo": "vite --config demo/xterm/vite.config.ts",
-    "xterm-detect-server": "vite-node demo/xterm-ucs-detect/server.ts",
-    "xterm-detect-client": "vite --config demo/xterm-ucs-detect/vite.config.ts",
-    "xterm-detect": "concurrently \"npm run xterm-detect-server\" \"npm run xterm-detect-client\""
+    "xterm-detect": "concurrently \"vite-node demo/xterm-ucs-detect/server.ts\" \"vite --config demo/xterm-ucs-detect/vite.config.ts\""
   },
   "exports": {
     ".": {
