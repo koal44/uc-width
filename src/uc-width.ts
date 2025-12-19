@@ -1,4 +1,4 @@
-import * as UC from './gen/uc-tables';
+import * as UC from './gen/wc-tables';
 import { RangeTable, subtractRanges } from './range';
 
 export type UcWidthOptions = {

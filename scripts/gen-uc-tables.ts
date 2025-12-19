@@ -34,12 +34,196 @@ type SeqSpec = SpecBase & {
 
 type FileBucket = { path: string; lines: string[]; needsRangeImport: boolean; }
 
-const UCD_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt';
-const EAW_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt';
-const EMOJI_VS_SEQ_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-variation-sequences.txt';
+const UCD_URL =           'https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt';
+const EAW_URL =           'https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt';
+const EMOJI_VS_SEQ_URL =  'https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-variation-sequences.txt';
 const EMOJI_ZWJ_SEQ_URL = 'https://www.unicode.org/Public/UCD/latest/emoji/emoji-zwj-sequences.txt';
+const GRAPHEME_URL =      'https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt';
+const EMOJI_DATA_URL =    'https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-data.txt';
+const DERIVED_CORE_URL =  'https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt';
 
-const UC_TABLES_PATH = 'src/gen/uc-tables.ts';
+
+const WC_TABLES_PATH = 'src/gen/wc-tables.ts';
+const GRAPHEME_TABLES_PATH = 'src/gen/grapheme-tables.ts';
+
+// grapheme (Annex #29 - https://www.unicode.org/reports/tr29/)
+const graphemeSpecs: RangeSpec[] = (() => {
+  const cr: RangeSpec = {
+    name: 'CR',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'CR'),
+    comment: 'Grapheme_Cluster_Break=CR',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const lf: RangeSpec = {
+    name: 'LF',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'LF'),
+    comment: 'Grapheme_Cluster_Break=LF',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const control: RangeSpec = {
+    name: 'CONTROL',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'Control'),
+    comment: 'Grapheme_Cluster_Break=Control',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const extend: RangeSpec = {
+    name: 'EXTEND',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'Extend'),
+    comment: 'Grapheme_Cluster_Break=Extend',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const zwj: RangeSpec = {
+    name: 'ZWJ',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'ZWJ'),
+    comment: 'Grapheme_Cluster_Break=ZWJ',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const ri: RangeSpec = {
+    name: 'REGIONAL_INDICATOR',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    // Property value in the file is "Regional_Indicator"
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'Regional_Indicator'),
+    comment: 'Grapheme_Cluster_Break=Regional_Indicator',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const prepend: RangeSpec = {
+    name: 'PREPEND',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'Prepend'),
+    comment: 'Grapheme_Cluster_Break=Prepend',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const spacingMark: RangeSpec = {
+    name: 'SPACING_MARK',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'SpacingMark'),
+    comment: 'Grapheme_Cluster_Break=SpacingMark',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const l: RangeSpec = {
+    name: 'L',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'L'),
+    comment: 'Grapheme_Cluster_Break=L',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const v: RangeSpec = {
+    name: 'V',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'V'),
+    comment: 'Grapheme_Cluster_Break=V',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const t: RangeSpec = {
+    name: 'T',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'T'),
+    comment: 'Grapheme_Cluster_Break=T',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const lv: RangeSpec = {
+    name: 'LV',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'LV'),
+    comment: 'Grapheme_Cluster_Break=LV',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const lvt: RangeSpec = {
+    name: 'LVT',
+    kind: 'range',
+    url: GRAPHEME_URL,
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'LVT'),
+    comment: 'Grapheme_Cluster_Break=LVT',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const extendedPictographic: RangeSpec = {
+    name: 'EXTENDED_PICTOGRAPHIC',
+    kind: 'range',
+    url: EMOJI_DATA_URL,
+    parser: (line) =>
+      parseLine(
+        line,
+        (_cpField, fields, _comment) => fields[0] === 'Extended_Pictographic',
+      ),
+    comment: 'Emoji property Extended_Pictographic (for GB11)',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const incbConsonant: RangeSpec = {
+    name: 'INCB_CONSONANT',
+    kind: 'range',
+    url: DERIVED_CORE_URL,
+    parser: (line) =>
+      parseLine(
+        line,
+        (_cpField, fields, _comment) => fields[0] === 'InCB' && fields[1] === 'Consonant',
+      ),
+    comment: 'Indic_Conjunct_Break=Consonant (GB9c)',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const incbExtend: RangeSpec = {
+    name: 'INCB_EXTEND',
+    kind: 'range',
+    url: DERIVED_CORE_URL,
+    parser: (line) =>
+      parseLine(
+        line,
+        (_cpField, fields, _comment) => fields[0] === 'InCB' && fields[1] === 'Extend',
+      ),
+    comment: 'Indic_Conjunct_Break=Extend (GB9c)',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  const incbLinker: RangeSpec = {
+    name: 'INCB_LINKER',
+    kind: 'range',
+    url: DERIVED_CORE_URL,
+    parser: (line) =>
+      parseLine(
+        line,
+        (_cpField, fields, _comment) => fields[0] === 'InCB' && fields[1] === 'Linker',
+      ),
+    comment: 'Indic_Conjunct_Break=Linker (GB9c)',
+    path: GRAPHEME_TABLES_PATH,
+  };
+
+  return [
+    cr, lf, control, extend, zwj, ri, prepend, spacingMark, l, v, t, lv, lvt,
+    extendedPictographic,
+    incbConsonant, incbExtend, incbLinker,
+  ];
+})();
 
 // wcwidth (Kuhn/Quast lineage): EAW + marks + controls + emoji
 const wcSpecs: RangeSpec[] = (() => {
@@ -49,7 +233,7 @@ const wcSpecs: RangeSpec[] = (() => {
     url: UCD_URL,
     parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[1] === 'Cc'),
     comment: 'C0/C1 control characters, GC=Cc',
-    path: UC_TABLES_PATH,
+    path: WC_TABLES_PATH,
   };
 
   const zwMarks: RangeSpec = {
@@ -67,7 +251,7 @@ const wcSpecs: RangeSpec[] = (() => {
       { start: 0xD7B0, end: 0xD7FF },
     ],
     exclude: () => [{ start: 0x00AD, end: 0x00AD }], // remove SOFT HYPHEN (U+00AD)
-    path: UC_TABLES_PATH,
+    path: WC_TABLES_PATH,
   };
 
   const eawWideFull: RangeSpec = {
@@ -80,7 +264,7 @@ const wcSpecs: RangeSpec[] = (() => {
       if (!zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
       return zwMarks.generated;
     },
-    path: UC_TABLES_PATH,
+    path: WC_TABLES_PATH,
   };
 
   const eawAmbiguous: RangeSpec = {
@@ -93,7 +277,7 @@ const wcSpecs: RangeSpec[] = (() => {
       if (!zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
       return zwMarks.generated;
     },
-    path: UC_TABLES_PATH,
+    path: WC_TABLES_PATH,
   };
 
   const emojiVS16: RangeSpec = {
@@ -111,7 +295,7 @@ const wcSpecs: RangeSpec[] = (() => {
       if (!eawWideFull.generated) throw new Error('eawWideFull.generated is not yet populated');
       return eawWideFull.generated;
     },
-    path: UC_TABLES_PATH,
+    path: WC_TABLES_PATH,
   };
 
   const emojiVS15: RangeSpec = {
@@ -128,7 +312,7 @@ const wcSpecs: RangeSpec[] = (() => {
       if (!emojiVS16.generated) throw new Error('emojiVS16.generated is not yet populated');
       return emojiVS16.generated;
     },
-    path: UC_TABLES_PATH,
+    path: WC_TABLES_PATH,
   };
 
   // Note: order matters, later specs refer to .generated of earlier ones via include/exclude.
@@ -169,7 +353,7 @@ await main().catch((err) => {
 });
 
 async function main() {
-  const specs = [...wcSpecs, ...testSpecs];
+  const specs = [...wcSpecs, ...testSpecs, ...graphemeSpecs];
 
   const buckets = new Map<string, FileBucket>();
   const getBucket = (path: string) => {
@@ -251,7 +435,8 @@ async function fetchCsv(url: string): Promise<string> {
   return await res.text();
 }
 
-function parseCsv(csv: string, parseLine: LineParserToRange): Range[] {
+function parseCsv(csv: string, parseLine?: LineParserToRange): Range[] {
+  if (!parseLine) return [];
   const ranges: Range[] = [];
 
   for (const rawLine of csv.split(/\r?\n/)) {

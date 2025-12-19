@@ -1,6 +1,6 @@
 // Auto-generated file. DO NOT EDIT BY HAND.
 // Source: scripts/gen-uc-tables.ts
-// gen-date=2025-12-16
+// gen-date=2025-12-19
 
 import type { Range } from '../range';
 
