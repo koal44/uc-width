@@ -1,7 +1,7 @@
 /* eslint-disable no-restricted-properties */
 
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
 import { normalizeRanges, subtractRanges } from '../src/range';
 import type { Range } from '../src/range';
 import { hexToStr } from '../src/utils';
@@ -12,47 +12,54 @@ type LineParserToSeq = (line: string) => CPSeq | null;
 type AcceptFn = (cpField: string, fields: string[], comment: string | null) => boolean;
 type LazyRanges = () => Range[];
 
-type TableSpec = {
-  url: string;
-  parser: LineParserToRange;
+type SpecBase = {
   name: string;
+  url: string;
   comment: string;
+  path: string;
+};
+
+type RangeSpec = SpecBase & {
+  kind: 'range';
+  parser: LineParserToRange;
   include?: LazyRanges;
   exclude?: LazyRanges;
   generated?: Range[];
 };
 
-type TestSpec = {
-  url: string;
+type SeqSpec = SpecBase & {
+  kind: 'seq';
   parser: LineParserToSeq;
-  name: string;
-  comment: string;
-  path: string;
 };
+
+type FileBucket = { path: string; lines: string[]; needsRangeImport: boolean; }
 
 const UCD_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt';
 const EAW_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt';
 const EMOJI_VS_SEQ_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-variation-sequences.txt';
 const EMOJI_ZWJ_SEQ_URL = 'https://www.unicode.org/Public/UCD/latest/emoji/emoji-zwj-sequences.txt';
 
-const OUT_TABLES_PATH = 'src/gen/uc-tables.ts';
+const UC_TABLES_PATH = 'src/gen/uc-tables.ts';
 
-// Note: order matters, later specs refer to .generated of earlier ones via include/exclude.
-const tableSpecs: Record<string, TableSpec> = {
-  control: {
+// wcwidth (Kuhn/Quast lineage): EAW + marks + controls + emoji
+const wcSpecs: RangeSpec[] = (() => {
+  const ctrl: RangeSpec = {
+    name: 'CONTROL_RANGES',
+    kind: 'range',
     url: UCD_URL,
     parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[1] === 'Cc'),
-    name: 'CONTROL_RANGES',
     comment: 'C0/C1 control characters, GC=Cc',
-  },
+    path: UC_TABLES_PATH,
+  };
 
-  zwMarks: {
+  const zwMarks: RangeSpec = {
+    name: 'ZW_MARK_RANGES',
+    kind: 'range',
     url: UCD_URL,
     parser: (line) => parseLine( line, (_cpField, fields, _comment) =>
       /^(Mn|Me|Mc|Cf|Zl|Zp)$/.test(fields[1]) ||
       (fields[1] === 'Sk' && fields[0].startsWith('EMOJI MODIFIER'))
     ),
-    name: 'ZW_MARK_RANGES',
     comment: 'Zero-width code points: Me/Mn/Mc/Cf/Zl/Zp + emoji skin-tone modifiers + Hangul Jamo vowels/trails',
     include: () => [
       // Hangul Jamo vowels/trails
@@ -60,84 +67,101 @@ const tableSpecs: Record<string, TableSpec> = {
       { start: 0xD7B0, end: 0xD7FF },
     ],
     exclude: () => [{ start: 0x00AD, end: 0x00AD }], // remove SOFT HYPHEN (U+00AD)
-  },
+    path: UC_TABLES_PATH,
+  };
 
-  eawWideFull: {
+  const eawWideFull: RangeSpec = {
+    name: 'EAW_WIDE_FULL_RANGES',
+    kind: 'range',
     url: EAW_URL,
     parser: (line) => parseLine(line, (_cpField, fields, _comment) => /^(W|F)$/.test(fields[0])),
-    name: 'EAW_WIDE_FULL_RANGES',
     comment: 'EastAsianWidth Wide/Fullwidth',
     exclude: () => {
-      if (!tableSpecs.zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
-      return tableSpecs.zwMarks.generated;
+      if (!zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
+      return zwMarks.generated;
     },
-  },
+    path: UC_TABLES_PATH,
+  };
 
-  eawAmb: {
+  const eawAmbiguous: RangeSpec = {
+    name: 'EAW_AMBIGUOUS_RANGES',
+    kind: 'range',
     url: EAW_URL,
     parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'A'),
-    name: 'EAW_AMBIGUOUS_RANGES',
     comment: 'EastAsianWidth Ambiguous',
     exclude: () => {
-      if (!tableSpecs.zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
-      return tableSpecs.zwMarks.generated;
+      if (!zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
+      return zwMarks.generated;
     },
-  },
+    path: UC_TABLES_PATH,
+  };
 
-  emojiVS16: {
+  const emojiVS16: RangeSpec = {
+    name: 'EMOJI_V16_RANGES',
+    kind: 'range',
     url: EMOJI_VS_SEQ_URL,
     parser: (line) => {
       const seq = parseLine(line, (cpField, _fields, _comment) => cpField.endsWith(' FE0F'), true);
       if (!seq) return null;
       return { start: seq[0], end: seq[0] };
     },
-    name: 'EMOJI_V16_RANGES',
     comment: 'Base code points that participate in emoji presentation sequences (VS16=FE0F)',
     exclude: () => {
       // VS16 emoji should only widen narrow bases, so exclude W/F bases.
-      if (!tableSpecs.eawWideFull.generated) throw new Error('eawWideFull.generated is not yet populated');
-      return tableSpecs.eawWideFull.generated;
+      if (!eawWideFull.generated) throw new Error('eawWideFull.generated is not yet populated');
+      return eawWideFull.generated;
     },
-  },
+    path: UC_TABLES_PATH,
+  };
 
-  emojiVS15: {
+  const emojiVS15: RangeSpec = {
+    name: 'EMOJI_V15_RANGES',
+    kind: 'range',
     url: EMOJI_VS_SEQ_URL,
     parser: (line) => {
       const seq = parseLine(line, (cpField, _fields, _comment) => cpField.endsWith(' FE0E'), true);
       if (!seq) return null;
       return { start: seq[0], end: seq[0] };
     },
-    name: 'EMOJI_V15_RANGES',
     comment: 'Base code points that participate in text presentation sequences (VS15=FE0E)',
     exclude: () => {
-      if (!tableSpecs.emojiVS16.generated) throw new Error('emojiVS16.generated is not yet populated');
-      return tableSpecs.emojiVS16.generated;
+      if (!emojiVS16.generated) throw new Error('emojiVS16.generated is not yet populated');
+      return emojiVS16.generated;
     },
-  },
-};
+    path: UC_TABLES_PATH,
+  };
 
-const testSpecs: Record<string, TestSpec> = {
-  emojiZwjSeq: {
+  // Note: order matters, later specs refer to .generated of earlier ones via include/exclude.
+  return [ctrl, zwMarks, eawWideFull, eawAmbiguous, emojiVS16, emojiVS15];
+})();
+
+const testSpecs: SeqSpec[] = (() => {
+  const emojiZwjSeq: SeqSpec = {
+    name: 'EMOJI_ZWJ_SEQ_RANGES',
+    kind: 'seq',
     url: EMOJI_ZWJ_SEQ_URL,
     parser: (line) => {
       const seq = parseLine(line, (_cpField, _fields, _comment) => true, true);
       return seq;
     },
-    name: 'EMOJI_ZWJ_SEQ_RANGES',
     comment: 'Emoji ZWJ sequences',
     path: 'test/gen/emoji-zwj-seq.ts',
-  },
-  emojiVs16Seq: {
+  };
+
+  const emojiVs16Seq: SeqSpec = {
+    name: 'EMOJI_VS16_SEQUENCES',
+    kind: 'seq',
     url: EMOJI_VS_SEQ_URL,
     parser: (line) => {
       const seq = parseLine(line, (_cpField, _fields, _comment) => true, true);
       return seq;
     },
-    name: 'EMOJI_VS16_SEQUENCES',
     comment: 'Emoji Variation16 sequences',
     path: 'test/gen/emoji-vs16-seq.ts',
-  },
-};
+  };
+
+  return [emojiZwjSeq, emojiVs16Seq];
+})();
 
 await main().catch((err) => {
   console.error(err);
@@ -145,60 +169,77 @@ await main().catch((err) => {
 });
 
 async function main() {
-  await genSpecs();
-  await genTestSpecs();
-}
+  const specs = [...wcSpecs, ...testSpecs];
 
-async function genSpecs() {
-  const out: string[] = [];
-  out.push(
-    '// Auto-generated file. DO NOT EDIT BY HAND.',
-    '// Source: scripts/gen-uc-tables.ts',
-    `// gen-date=${new Date().toISOString().slice(0, 10)}`,
-    '',
-    `import type { Range } from '../range';`,
-    '',
-  );
+  const buckets = new Map<string, FileBucket>();
+  const getBucket = (path: string) => {
+    if (!buckets.has(path)) {
+      buckets.set(path, { path, lines: [], needsRangeImport: false });
+    }
+    return buckets.get(path)!;
+  };
 
-  for (const entry of Object.values(tableSpecs)) {
-    const csv = await fetchCsv(entry.url);
-    const ranges = parseCsv(csv, entry.parser);
+  for (const spec of specs) {
+    const b = getBucket(spec.path);
+    const csv = await fetchCsv(spec.url);
 
-    let adjusted: Range[] = entry.exclude ? subtractRanges(ranges, entry.exclude()) : ranges;
-    if (entry.include) adjusted = [...adjusted, ...entry.include()];
+    if (spec.kind === 'range') {
+      const ranges = parseCsv(csv, spec.parser);
 
-    const normRanges = normalizeRanges(adjusted);
-    entry.generated = normRanges;
+      let adjusted: Range[] = spec.exclude ? subtractRanges(ranges, spec.exclude()) : ranges;
+      if (spec.include) adjusted = [...adjusted, ...spec.include()];
 
-    out.push(
-      formatTsSpec(entry.name, entry.url, normRanges, entry.comment)
-    );
+      const normRanges = normalizeRanges(adjusted);
+      spec.generated = normRanges;
+
+      b.needsRangeImport = true;
+
+      b.lines.push(
+        ...formatTsSpec(spec.name, spec.url, normRanges, spec.comment)
+      );
+
+    } else {
+      const seqs = parseSeqCsv(csv, spec.parser);
+      b.lines.push(
+        ...formatTsSeqSpec(spec.name, spec.url, seqs, spec.comment),
+      );
+    }
   }
 
-  const outPath = resolve(process.cwd(), OUT_TABLES_PATH);
-  writeFileSync(outPath, out.join('\n'), { encoding: 'utf-8' });
-  console.log(`[gen-uc-tables] Wrote ${outPath}`);
-}
-
-async function genTestSpecs() {
-  for (const entry of Object.values(testSpecs)) {
-    const out: string[] = [];
-    out.push(
+  for (const b of buckets.values()) {
+    const outPath = resolve(process.cwd(), b.path);
+    const header: string[] = [
       '// Auto-generated file. DO NOT EDIT BY HAND.',
       '// Source: scripts/gen-uc-tables.ts',
       `// gen-date=${new Date().toISOString().slice(0, 10)}`,
       '',
-    );
+    ];
 
-    const csv = await fetchCsv(entry.url);
-    const seqs = parseSeqCsv(csv, entry.parser);
-    out.push(
-      formatTsSeqSpec(entry.name, entry.url, seqs, entry.comment),
-    );
+    const imports: string[] = [];
+    if (b.needsRangeImport) {
+      const targetPath = resolve(process.cwd(), 'src/range');
+      let importFrom = relative(dirname(outPath), targetPath).replace(/\\/g, '/');
+      if (!importFrom.startsWith('.')) importFrom = `./${importFrom}`;
+      imports.push(`import type { Range } from '${importFrom}';`, '');
+    }
 
-    const outPath = resolve(process.cwd(), entry.path);
-    writeFileSync(outPath, out.join('\n'), { encoding: 'utf-8' });
-    console.log(`[gen-uc-tables] Wrote ${outPath}`);
+    const next = [...header, ...imports, ...b.lines].join('\n');
+
+    let prev: string | null = null;
+    try {
+      prev = readFileSync(outPath, 'utf-8');
+    } catch {
+      // file doesn't exist yet
+    }
+
+    const stripGenDate = (s: string) => s.replace(/^\/\/ gen-date=.*\r?\n/m, '');
+    const changed = prev === null || stripGenDate(prev) !== stripGenDate(next);
+    if (changed) {
+      writeFileSync(outPath, next, 'utf-8');
+      console.log(`[gen-uc-tables] Wrote ${b.path}`);
+    } else {
+      console.log(`[gen-uc-tables] Unchanged ${b.path}`);
+    }
   }
 }
 
@@ -238,7 +279,7 @@ function parseSeqCsv(csv: string, parseLine: LineParserToSeq): CPSeq[] {
   return seqs;
 }
 
-function formatTsSpec(name: string, url: string, ranges: Range[], comment: string): string {
+function formatTsSpec(name: string, url: string, ranges: Range[], comment: string): string[] {
   const out: string[] = [];
 
   const cpCount = ranges.reduce((sum, r) => sum + (r.end - r.start + 1), 0);
@@ -256,10 +297,10 @@ function formatTsSpec(name: string, url: string, ranges: Range[], comment: strin
   out.push('] as const;');
   out.push('');
 
-  return out.join('\n');
+  return out;
 }
 
-function formatTsSeqSpec(name: string, url: string, seqs: CPSeq[], comment: string): string {
+function formatTsSeqSpec(name: string, url: string, seqs: CPSeq[], comment: string): string[] {
   const out: string[] = [];
 
   out.push(
@@ -274,7 +315,7 @@ function formatTsSeqSpec(name: string, url: string, seqs: CPSeq[], comment: stri
   out.push('] as const;');
   out.push('');
 
-  return out.join('\n');
+  return out;
 }
 
 function parseLine(line: string, accept: AcceptFn): Range | null;
