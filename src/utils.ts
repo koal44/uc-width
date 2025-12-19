@@ -1,7 +1,7 @@
-export function hexToStr(n?: number[] | number): string {
+export function hexToStr(n?: number[] | number, prefix = '0x'): string {
   if (n === undefined) return 'undefined';
   if (Array.isArray(n)) {
     return `[${n.map((x) => hexToStr(x)).join(', ')}]`;
   }
-  return `0x${n.toString(16).padStart(4, '0')}`;
+  return `${prefix}${n.toString(16).padStart(4, '0')}`;
 }

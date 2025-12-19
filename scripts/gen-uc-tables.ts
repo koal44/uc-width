@@ -17,6 +17,7 @@ type SpecBase = {
   url: string;
   comment: string;
   path: string;
+  rawCode?: string[];
 };
 
 type RangeSpec = SpecBase & {
@@ -32,7 +33,11 @@ type SeqSpec = SpecBase & {
   parser: LineParserToSeq;
 };
 
-type FileBucket = { path: string; lines: string[]; needsRangeImport: boolean; }
+type FileBucket = {
+  path: string;
+  lines: string[];
+  needsRangeImport: boolean;
+}
 
 const UCD_URL =           'https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt';
 const EAW_URL =           'https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt';
@@ -41,7 +46,7 @@ const EMOJI_ZWJ_SEQ_URL = 'https://www.unicode.org/Public/UCD/latest/emoji/emoji
 const GRAPHEME_URL =      'https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt';
 const EMOJI_DATA_URL =    'https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-data.txt';
 const DERIVED_CORE_URL =  'https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt';
-
+const BREAK_TEST_URL =    'https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakTest.txt';
 
 const WC_TABLES_PATH = 'src/gen/wc-tables.ts';
 const GRAPHEME_TABLES_PATH = 'src/gen/grapheme-tables.ts';
@@ -319,6 +324,10 @@ const wcSpecs: RangeSpec[] = (() => {
   return [ctrl, zwMarks, eawWideFull, eawAmbiguous, emojiVS16, emojiVS15];
 })();
 
+// Grapheme break test sequences use "÷" and "×" to indicate break points
+const GB_BREAK = 0x110000;    // ÷
+const GB_NOBREAK = 0x110001;  // ×
+
 const testSpecs: SeqSpec[] = (() => {
   const emojiZwjSeq: SeqSpec = {
     name: 'EMOJI_ZWJ_SEQ_RANGES',
@@ -344,7 +353,24 @@ const testSpecs: SeqSpec[] = (() => {
     path: 'test/gen/emoji-vs16-seq.ts',
   };
 
-  return [emojiZwjSeq, emojiVs16Seq];
+  const graphemeBreakTest: SeqSpec = {
+    name: 'GRAPHEME_BREAK_TEST',
+    kind: 'seq',
+    url: BREAK_TEST_URL,
+    parser: (line) => {
+      const seq = parseLine(line, (_cpField, _fields, _comment) => true, true);
+      return seq;
+    },
+    comment: 'Grapheme Break Test sequences',
+    path: 'test/gen/grapheme-break-test.ts',
+    rawCode: [
+      `export const GB_BREAK = ${hexToStr(GB_BREAK)};    // ÷`,
+      `export const GB_NOBREAK = ${hexToStr(GB_NOBREAK)};  // ×`,
+      '',
+    ],
+  };
+
+  return [emojiZwjSeq, emojiVs16Seq, graphemeBreakTest];
 })();
 
 await main().catch((err) => {
@@ -365,6 +391,7 @@ async function main() {
 
   for (const spec of specs) {
     const b = getBucket(spec.path);
+    if (spec.rawCode) b.lines.push(...spec.rawCode);
     const csv = await fetchCsv(spec.url);
 
     if (spec.kind === 'range') {
@@ -528,7 +555,11 @@ function parseLine(line: string, accept: AcceptFn, outIsSeq = false): Range | CP
 
   if (cpField.includes(' ')) {
     if (!outIsSeq) throw new Error(`Expected range, got sequence in line:\n  "${line}"`);
-    const seq = cpField.split(/\s+/).filter(Boolean).map((cp) => parseInt(cp, 16));
+    const seq = cpField.split(/\s+/).filter(Boolean).map((cp) => {
+      if (cp === '÷') return GB_BREAK;
+      else if (cp === '×') return GB_NOBREAK;
+      else return parseInt(cp, 16);
+    });
     return seq;
   }
 

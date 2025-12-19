@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { intersectRanges, type Range } from '../src/range';
-import * as UC from '../src/gen/wc-tables';
+import * as WC from '../src/gen/wc-tables';
 
 describe('unicode width tables', () => {
   const TABLES: { name: string; ranges: readonly Range[]; }[] = [
-    { name: 'CONTROL_RANGES',         ranges: UC.CONTROL_RANGES },
-    { name: 'ZW_MARK_RANGES',         ranges: UC.ZW_MARK_RANGES },
-    { name: 'EAW_WIDE_FULL_RANGES',   ranges: UC.EAW_WIDE_FULL_RANGES },
-    { name: 'EAW_AMBIGUOUS_RANGES',   ranges: UC.EAW_AMBIGUOUS_RANGES },
-    { name: 'EMOJI_V16_RANGES',       ranges: UC.EMOJI_V16_RANGES },
-    { name: 'EMOJI_V15_RANGES',       ranges: UC.EMOJI_V15_RANGES },
+    { name: 'CONTROL_RANGES',         ranges: WC.CONTROL_RANGES },
+    { name: 'ZW_MARK_RANGES',         ranges: WC.ZW_MARK_RANGES },
+    { name: 'EAW_WIDE_FULL_RANGES',   ranges: WC.EAW_WIDE_FULL_RANGES },
+    { name: 'EAW_AMBIGUOUS_RANGES',   ranges: WC.EAW_AMBIGUOUS_RANGES },
+    { name: 'EMOJI_V16_RANGES',       ranges: WC.EMOJI_V16_RANGES },
+    { name: 'EMOJI_V15_RANGES',       ranges: WC.EMOJI_V15_RANGES },
   ];
 
   it('consists primarily of disjoint tables', () => {
