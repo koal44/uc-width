@@ -20,6 +20,10 @@ export const GCB = {
 
 type GcbClass = typeof GCB[keyof typeof GCB];
 
+export function isGcb(x: number): x is GcbClass {
+  return x >= 0 && x <= 13;
+}
+
 export const INCB = {
   None: 0,
   Consonant: 1,
@@ -29,12 +33,10 @@ export const INCB = {
 
 type IncbClass = typeof INCB[keyof typeof INCB];
 
-type EpFlag = 0 | 1;
-
 export type GraphemeProps = {
   gcb: GcbClass;
   incb: IncbClass;
-  ep: EpFlag;
+  ep: boolean;
 };
 
 let _cr: RangeTable | null = null;
@@ -85,7 +87,7 @@ export const T = {
 export function getGraphemeProps(codePoint: number): GraphemeProps {
   let gcb: GcbClass = GCB.Other;
   let incb: IncbClass = INCB.None;
-  let ep: EpFlag = 0;
+  let ep = false;
 
   if (T.cr.has(codePoint)) gcb = GCB.CR;
   else if (T.lf.has(codePoint)) gcb = GCB.LF;
@@ -101,7 +103,7 @@ export function getGraphemeProps(codePoint: number): GraphemeProps {
   else if (T.lv.has(codePoint)) gcb = GCB.LV;
   else if (T.lvt.has(codePoint)) gcb = GCB.LVT;
 
-  if (T.ep.has(codePoint)) ep = 1;
+  if (T.ep.has(codePoint)) ep = true;
 
   if (T.incbC.has(codePoint)) incb = INCB.Consonant;
   else if (T.incbE.has(codePoint)) incb = INCB.Extend;
@@ -121,15 +123,21 @@ type IncbState =
   | 1 // seen a Consonant in this cluster; no Linker yet
   | 2 // seen Consonant ... Linker ... (and still only Extend/Linker since)
 
+export function isIncbState(x: number): x is IncbState {
+  return x >= 0 && x <= 2;
+}
+
 export type GraphemeStepState = {
+  started: boolean;
   lastProps: GraphemeProps;
   riOdd: boolean;
   epState: EpState;
   incbState: IncbState;
 };
 
-const INIT_GRAPHEME_STATE: GraphemeStepState = {
-  lastProps: { gcb: GCB.Other, incb: INCB.None, ep: 0 },
+export const INIT_GRAPHEME_STATE: GraphemeStepState = {
+  started: false,
+  lastProps: { gcb: GCB.Other, incb: INCB.None, ep: false },
   riOdd: false,
   epState: 0,
   incbState: 0,
@@ -141,8 +149,9 @@ export type GraphemeStepResult = {
 };
 
 export function graphemeStep(cp: number, state?: GraphemeStepState): GraphemeStepResult {
-  const isSot = !state;
+  // const isSot = !state;
   if (!state) state = INIT_GRAPHEME_STATE;
+  const isSot = !state.started;
 
   const curr = getGraphemeProps(cp);
   const prev = state.lastProps;
@@ -214,5 +223,5 @@ export function graphemeStep(cp: number, state?: GraphemeStepState): GraphemeSte
     state.incbState === 2 && curr.incb === INCB.Linker ? 2 :
     0;
 
-  return { shouldJoin, state: { lastProps: curr, riOdd, epState, incbState } };
+  return { shouldJoin, state: { started: true, lastProps: curr, riOdd, epState, incbState } };
 }

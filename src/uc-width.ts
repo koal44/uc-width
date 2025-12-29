@@ -1,4 +1,5 @@
 import * as UC from './gen/wc-tables';
+import { graphemeStep, INIT_GRAPHEME_STATE, type GraphemeStepState } from './grapheme';
 import { RangeTable, subtractRanges } from './range';
 
 export type UcWidthOptions = {
@@ -10,9 +11,9 @@ export type UcWidthOptions = {
 
   /**
    * Cell width to assign to C0/C1 control characters (GC=Cc).
-   * Typical choices: 0 (default) or -1 ('non-printable').
+   * Typical choices: 0 (default) or 1 (to make them visible).
    */
-  control: 0 | -1;
+  control: 0 | 1;
 
   /**
    * Cell width to assign to East Asian Ambiguous characters (EAW=A).
@@ -30,21 +31,33 @@ export type UcWidthOptions = {
 };
 
 export type UcWidthStepState = {
-  base: number;               // cp of the base character (0 = no base)
-  clusterWidth: 0 | 1 | 2;    // current cluster width
-  pendingZwj: boolean;        // whether a ZWJ was seen before this cp
+  clusterWidth: number;       // current cluster width
+  g?: GraphemeStepState;
+  m?: MeasureStepState;
 };
 
 export type UcWidthStepResult = {
-  cpWidth: -1 | 0 | 1 | 2;    // raw width for this codepoint
   shouldJoin: boolean;        // whether this cp should join the previous cluster
+  deltaWidth: number;         // desired cluster width change for this cp
   state: UcWidthStepState;    // updated state
 };
 
-export type UcWidthOptionsCtrl0 = Omit<UcWidthOptions, 'control'> & { control: 0; };
-export type UcWidthStepResultCtrl0 = Omit<UcWidthStepResult, 'cpWidth'> & { cpWidth: 0 | 1 | 2; };
+export const UC_WIDTH_DEFAULTS: UcWidthOptions = { nul: 0, control: 0, ambiguous: 1, vs15: 1 };
 
-export const UC_WIDTH_DEFAULTS: UcWidthOptionsCtrl0 = { nul: 0, control: 0, ambiguous: 1, vs15: 1 } as const satisfies UcWidthOptionsCtrl0;
+type MeasureStepState = {
+  canNarrowVs15: boolean;
+  canWidenVs16: boolean;
+}
+
+export const INIT_MEASURE_STATE: MeasureStepState = {
+  canNarrowVs15: false,
+  canWidenVs16: false,
+};
+
+type MeasureStepResult = {
+  deltaWidth: number;
+  state: MeasureStepState;
+}
 
 let _controlTable: RangeTable | null = null;
 let _zeroWidthTable: RangeTable | null = null;
@@ -54,32 +67,31 @@ let _emojiVs16Table: RangeTable | null = null;
 let _emojiVs16NoAmbTable: RangeTable | null = null;
 let _emojiVs15Table: RangeTable | null = null;
 
-const TABLES = {
+export const TABLES = {
   get control(): RangeTable { return _controlTable ??= new RangeTable(UC.CONTROL_RANGES); },
   get zeroWidth(): RangeTable { return _zeroWidthTable ??= new RangeTable([...UC.ZW_MARK_RANGES]); },
   get wide(): RangeTable { return _wideTable ??= new RangeTable([...UC.EAW_WIDE_FULL_RANGES]); },
   get ambiguous(): RangeTable { return _ambiguousTable ??= new RangeTable(UC.EAW_AMBIGUOUS_RANGES); },
-  get emojiVs16(): RangeTable { return _emojiVs16Table ??= new RangeTable(UC.EMOJI_V16_RANGES); },
-  get emojiVs16NoAmb(): RangeTable {
+  get emojiVs16Narrow(): RangeTable { return _emojiVs16Table ??= new RangeTable(UC.EMOJI_V16_RANGES); },
+  get emojiVs16NarrowNoAmb(): RangeTable {
     return _emojiVs16NoAmbTable ??= new RangeTable(
       subtractRanges(UC.EMOJI_V16_RANGES, UC.EAW_AMBIGUOUS_RANGES),
     );
   },
-  get emojiVs15(): RangeTable { return _emojiVs15Table ??= new RangeTable(UC.EMOJI_V15_RANGES); },
+  get emojiVs15Wide(): RangeTable { return _emojiVs15Table ??= new RangeTable(UC.EMOJI_V15_RANGES); },
 };
 
 export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number {
   const fullOpts = { ...UC_WIDTH_DEFAULTS, ...opts };
 
   let total = 0;
-  let state: UcWidthStepState = { base: 0, clusterWidth: 0, pendingZwj: false };
+  let state: UcWidthStepState = { clusterWidth: 0 };
 
   for (const ch of str) {
     const cp = ch.codePointAt(0)!;
     const prevClusterWidth = state.clusterWidth;
     const step = ucWidthStep(cp, state, fullOpts);
 
-    if (step.cpWidth === -1) return -1; // legacy 'non-printable' indicator
     if (!step.shouldJoin) total += prevClusterWidth;
 
     state = step.state;
@@ -89,49 +101,63 @@ export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number
   return total;
 }
 
-export function ucWidthStep(cp: number, state: UcWidthStepState, opts: UcWidthOptionsCtrl0): UcWidthStepResultCtrl0;
-export function ucWidthStep(cp: number, state: UcWidthStepState, opts: UcWidthOptions): UcWidthStepResult;
 export function ucWidthStep(cp: number, state: UcWidthStepState, opts: UcWidthOptions): UcWidthStepResult {
-  let { base, clusterWidth } = state;
-  let pendingZwj = false;
-  let shouldJoin = false;
-  let cpWidth: -1 | 0 | 1 | 2 = 1;
-  const hadBase = !!base;
-
-  if (state.pendingZwj) {
-    cpWidth = 0;
-    shouldJoin = hadBase;
-  } else if (cp >= 0x20 && cp <= 0x7E) { // fast path for printable ASCII
-    base = cp;
-    clusterWidth = cpWidth = 1;
-    return { cpWidth, shouldJoin, state: { pendingZwj, base, clusterWidth } };
-  } else if (cp === 0x200D) {  // ZWJ
-    pendingZwj = true;
-    cpWidth = 0;
-    shouldJoin = hadBase;
-  } else if (TABLES.control.has(cp)) {
-    cpWidth = cp === 0 ? opts.nul : opts.control;
-    base = clusterWidth = 0;
-  } else if (cp === 0xFE0F || cp === 0xFE0E) { // emoji finalizers, VS16 / VS15
-    if (cp === 0xFE0F) { // narrow -> wide
-      const emojiVs16Table = opts.ambiguous === 2 ? TABLES.emojiVs16NoAmb : TABLES.emojiVs16;
-      clusterWidth = emojiVs16Table.has(base) ? 2 : clusterWidth;
-    } else { // 0xFE0E, wide -> narrow
-      if (opts.vs15 === 1 && clusterWidth === 2 && TABLES.emojiVs15.has(base)) clusterWidth = 1;
-    }
-    if (!hadBase) clusterWidth = 0;
-    cpWidth = 0;
-    shouldJoin = hadBase;
-  } else if (TABLES.zeroWidth.has(cp)) {
-    cpWidth = 0;
-    shouldJoin = hadBase;
-  } else if (TABLES.wide.has(cp) || (opts.ambiguous === 2 && TABLES.ambiguous.has(cp))) {
-    base = cp;
-    clusterWidth = cpWidth = 2;
-  } else {
-    base = cp;
-    clusterWidth = cpWidth = 1;
+  if (cp >= 0x20 && cp <= 0x7E) { // fast path for printable ASCII
+    return {
+      shouldJoin: false,
+      deltaWidth: 1,
+      state: {
+        clusterWidth: 1,
+        g: { ...INIT_GRAPHEME_STATE, started: true },
+        m: {
+          canNarrowVs15: false,
+          canWidenVs16: cp === 0x23 || cp === 0x2A || (cp >= 0x30 && cp <= 0x39), // '#', '*', '0'..'9' (keycap bases)
+        },
+      },
+    };
   }
 
-  return { cpWidth, shouldJoin, state: { pendingZwj, base, clusterWidth } };
+  let { clusterWidth } = state;
+  const gResult = graphemeStep(cp, state.g);
+  const mResult = measureStep(cp, opts, state.m);
+
+  if (!gResult.shouldJoin) {
+    clusterWidth = 0;
+  }
+
+  clusterWidth = applyDeltaClamp0_2(clusterWidth, mResult.deltaWidth);
+
+  return {
+    shouldJoin: gResult.shouldJoin,
+    deltaWidth: mResult.deltaWidth,
+    state: { clusterWidth, g: gResult.state, m: mResult.state },
+  };
+}
+
+function measureStep(cp: number, opts: UcWidthOptions, state?: MeasureStepState): MeasureStepResult {
+  let { canNarrowVs15, canWidenVs16 } = state ?? INIT_MEASURE_STATE;
+  let deltaWidth = 1;
+
+  if (TABLES.control.has(cp)) {
+    deltaWidth = cp === 0 ? opts.nul : opts.control;
+  } else if (opts.vs15 === 1 && canNarrowVs15 && cp === 0xFE0E) {
+    deltaWidth = -1; // narrowing
+  } else if (canWidenVs16 && cp === 0xFE0F) {
+    deltaWidth = 1; // widening
+  } else if (TABLES.zeroWidth.has(cp)) {
+    deltaWidth = 0;
+  } else if (TABLES.wide.has(cp) || (opts.ambiguous === 2 && TABLES.ambiguous.has(cp))) {
+    deltaWidth = 2;
+  }
+
+  canNarrowVs15 = TABLES.emojiVs15Wide.has(cp);
+  canWidenVs16 = opts.ambiguous === 1 ?
+    TABLES.emojiVs16Narrow.has(cp) : TABLES.emojiVs16NarrowNoAmb.has(cp);
+
+  return { deltaWidth, state: { canNarrowVs15, canWidenVs16 } };
+}
+
+function applyDeltaClamp0_2(clusterWidth: number, deltaWidth: number): number {
+  const x = clusterWidth + deltaWidth;
+  return x < 0 ? 0 : x > 2 ? 2 : x;
 }
