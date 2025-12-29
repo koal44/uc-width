@@ -1,5 +1,5 @@
 import * as UC from './gen/wc-tables';
-import { graphemeStep, INIT_GRAPHEME_STATE, type GraphemeStepState } from './grapheme';
+import { graphemeStep, initialGraphemeState, type GraphemeState } from './grapheme';
 import { RangeTable, subtractRanges } from './range';
 
 export type UcWidthOptions = {
@@ -30,33 +30,36 @@ export type UcWidthOptions = {
   vs15: 1 | 2;
 };
 
-export type UcWidthStepState = {
-  clusterWidth: number;       // current cluster width
-  g?: GraphemeStepState;
-  m?: MeasureStepState;
+export type UcWidthState = {
+  clusterWidth: 0 | 1 | 2;    // current cluster width
+  g: GraphemeState;
+  m: MeasureState;
 };
 
 export type UcWidthStepResult = {
   shouldJoin: boolean;        // whether this cp should join the previous cluster
   deltaWidth: number;         // desired cluster width change for this cp
-  state: UcWidthStepState;    // updated state
+  state: UcWidthState;        // updated state
 };
 
-export const UC_WIDTH_DEFAULTS: UcWidthOptions = { nul: 0, control: 0, ambiguous: 1, vs15: 1 };
+const UC_WIDTH_DEFAULTS: UcWidthOptions = { nul: 0, control: 0, ambiguous: 1, vs15: 1 };
+export function ucWidthOptions(overrides: Partial<UcWidthOptions> = {}): UcWidthOptions {
+  return { ...UC_WIDTH_DEFAULTS, ...overrides };
+}
 
-type MeasureStepState = {
+type MeasureState = {
   canNarrowVs15: boolean;
   canWidenVs16: boolean;
 }
 
-export const INIT_MEASURE_STATE: MeasureStepState = {
+const INIT_MEASURE_STATE: MeasureState = {
   canNarrowVs15: false,
   canWidenVs16: false,
 };
 
 type MeasureStepResult = {
   deltaWidth: number;
-  state: MeasureStepState;
+  state: MeasureState;
 }
 
 let _controlTable: RangeTable | null = null;
@@ -67,7 +70,7 @@ let _emojiVs16Table: RangeTable | null = null;
 let _emojiVs16NoAmbTable: RangeTable | null = null;
 let _emojiVs15Table: RangeTable | null = null;
 
-export const TABLES = {
+const TABLES = {
   get control(): RangeTable { return _controlTable ??= new RangeTable(UC.CONTROL_RANGES); },
   get zeroWidth(): RangeTable { return _zeroWidthTable ??= new RangeTable([...UC.ZW_MARK_RANGES]); },
   get wide(): RangeTable { return _wideTable ??= new RangeTable([...UC.EAW_WIDE_FULL_RANGES]); },
@@ -82,15 +85,15 @@ export const TABLES = {
 };
 
 export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number {
-  const fullOpts = { ...UC_WIDTH_DEFAULTS, ...opts };
+  const fullOpts = ucWidthOptions(opts);
 
   let total = 0;
-  let state: UcWidthStepState = { clusterWidth: 0 };
+  let state: UcWidthState = initialUcWidthState();
 
   for (const ch of str) {
     const cp = ch.codePointAt(0)!;
     const prevClusterWidth = state.clusterWidth;
-    const step = ucWidthStep(cp, state, fullOpts);
+    const step = ucWidthStep(cp, fullOpts, state);
 
     if (!step.shouldJoin) total += prevClusterWidth;
 
@@ -101,18 +104,19 @@ export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number
   return total;
 }
 
-export function ucWidthStep(cp: number, state: UcWidthStepState, opts: UcWidthOptions): UcWidthStepResult {
-  if (cp >= 0x20 && cp <= 0x7E) { // fast path for printable ASCII
+export function ucWidthStep(cp: number, opts: UcWidthOptions, state?: UcWidthState): UcWidthStepResult {
+  state ??= initialUcWidthState();
+
+  // fast path for printable ASCII
+  if (cp >= 0x20 && cp <= 0x7E) {
+    const canWidenVs16 = cp === 0x23 || cp === 0x2A || (cp >= 0x30 && cp <= 0x39); // '#', '*', '0'..'9' (keycap bases)
     return {
       shouldJoin: false,
       deltaWidth: 1,
       state: {
         clusterWidth: 1,
-        g: { ...INIT_GRAPHEME_STATE, started: true },
-        m: {
-          canNarrowVs15: false,
-          canWidenVs16: cp === 0x23 || cp === 0x2A || (cp >= 0x30 && cp <= 0x39), // '#', '*', '0'..'9' (keycap bases)
-        },
+        g: { ...initialGraphemeState(), started: true },
+        m: { canNarrowVs15: false, canWidenVs16 },
       },
     };
   }
@@ -125,7 +129,8 @@ export function ucWidthStep(cp: number, state: UcWidthStepState, opts: UcWidthOp
     clusterWidth = 0;
   }
 
-  clusterWidth = applyDeltaClamp0_2(clusterWidth, mResult.deltaWidth);
+  const x = clusterWidth + mResult.deltaWidth;
+  clusterWidth = x <= 0 ? 0 : x >= 2 ? 2 : 1; // clamp to 0..2
 
   return {
     shouldJoin: gResult.shouldJoin,
@@ -134,7 +139,16 @@ export function ucWidthStep(cp: number, state: UcWidthStepState, opts: UcWidthOp
   };
 }
 
-function measureStep(cp: number, opts: UcWidthOptions, state?: MeasureStepState): MeasureStepResult {
+// not needed to run the stepper, but could be useful for bit packing
+export function initialUcWidthState(): UcWidthState {
+  return {
+    clusterWidth: 0,
+    g: initialGraphemeState(),
+    m: { ...INIT_MEASURE_STATE },
+  };
+}
+
+function measureStep(cp: number, opts: UcWidthOptions, state?: MeasureState): MeasureStepResult {
   let { canNarrowVs15, canWidenVs16 } = state ?? INIT_MEASURE_STATE;
   let deltaWidth = 1;
 
@@ -155,9 +169,4 @@ function measureStep(cp: number, opts: UcWidthOptions, state?: MeasureStepState)
     TABLES.emojiVs16Narrow.has(cp) : TABLES.emojiVs16NarrowNoAmb.has(cp);
 
   return { deltaWidth, state: { canNarrowVs15, canWidenVs16 } };
-}
-
-function applyDeltaClamp0_2(clusterWidth: number, deltaWidth: number): number {
-  const x = clusterWidth + deltaWidth;
-  return x < 0 ? 0 : x > 2 ? 2 : x;
 }

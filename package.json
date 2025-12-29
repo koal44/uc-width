@@ -22,8 +22,8 @@
     "url": "https://github.com/koal44/uc-width/issues"
   },
   "homepage": "https://github.com/koal44/uc-width#readme",
-  "main": "dist/uc-width.js",
-  "types": "dist/uc-width.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
@@ -32,8 +32,8 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/uc-width.d.ts",
-      "default": "./dist/uc-width.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
   "files": [

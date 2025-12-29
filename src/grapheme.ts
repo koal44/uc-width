@@ -1,7 +1,7 @@
 import * as Tables from './gen/grapheme-tables';
 import { RangeTable } from './range';
 
-export const GCB = {
+const GCB = {
   Other: 0, // aka XX
   CR: 1,
   LF: 2,
@@ -20,11 +20,7 @@ export const GCB = {
 
 type GcbClass = typeof GCB[keyof typeof GCB];
 
-export function isGcb(x: number): x is GcbClass {
-  return x >= 0 && x <= 13;
-}
-
-export const INCB = {
+const INCB = {
   None: 0,
   Consonant: 1,
   Extend: 2,
@@ -33,11 +29,19 @@ export const INCB = {
 
 type IncbClass = typeof INCB[keyof typeof INCB];
 
-export type GraphemeProps = {
+type GraphemeProps = {
   gcb: GcbClass;
   incb: IncbClass;
   ep: boolean;
 };
+
+// for debugging
+export function fmtProps(p?: GraphemeProps) {
+  if (!p) return '<none>';
+  const GCB_NAME = Object.fromEntries(Object.entries(GCB).map(([k, v]) => [v, k] as const)) as Record<number, string>;
+  const INCB_NAME = Object.fromEntries(Object.entries(INCB).map(([k, v]) => [v, k] as const)) as Record<number, string>;
+  return `gcb=${GCB_NAME[p.gcb]} incb=${INCB_NAME[p.incb]} ep=${p.ep}`;
+}
 
 let _cr: RangeTable | null = null;
 let _lf: RangeTable | null = null;
@@ -123,11 +127,7 @@ type IncbState =
   | 1 // seen a Consonant in this cluster; no Linker yet
   | 2 // seen Consonant ... Linker ... (and still only Extend/Linker since)
 
-export function isIncbState(x: number): x is IncbState {
-  return x >= 0 && x <= 2;
-}
-
-export type GraphemeStepState = {
+export type GraphemeState = {
   started: boolean;
   lastProps: GraphemeProps;
   riOdd: boolean;
@@ -135,7 +135,7 @@ export type GraphemeStepState = {
   incbState: IncbState;
 };
 
-export const INIT_GRAPHEME_STATE: GraphemeStepState = {
+const INIT_GRAPHEME_STATE: GraphemeState = {
   started: false,
   lastProps: { gcb: GCB.Other, incb: INCB.None, ep: false },
   riOdd: false,
@@ -143,13 +143,16 @@ export const INIT_GRAPHEME_STATE: GraphemeStepState = {
   incbState: 0,
 };
 
+export function initialGraphemeState(): GraphemeState {
+  return { ...INIT_GRAPHEME_STATE, lastProps: { ...INIT_GRAPHEME_STATE.lastProps } };
+}
+
 export type GraphemeStepResult = {
   shouldJoin: boolean;
-  state: GraphemeStepState;
+  state: GraphemeState;
 };
 
-export function graphemeStep(cp: number, state?: GraphemeStepState): GraphemeStepResult {
-  // const isSot = !state;
+export function graphemeStep(cp: number, state?: GraphemeState): GraphemeStepResult {
   if (!state) state = INIT_GRAPHEME_STATE;
   const isSot = !state.started;
 

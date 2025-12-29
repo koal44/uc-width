@@ -1,22 +1,21 @@
 import { type IUnicodeVersionProvider } from '@xterm/xterm';
-import { INIT_MEASURE_STATE, type UcWidthOptions, ucWidthStep, type UcWidthStepState } from '../../src/uc-width';
+import { ucWidthOptions, ucWidthStep, type UcWidthState } from '../../src';
 import { UnicodeService } from './UnicodeService';
-import { INIT_GRAPHEME_STATE, isGcb, isIncbState } from '../../src/grapheme';
 
 export class UcWidthProvider implements IUnicodeVersionProvider {
-  private opts: UcWidthOptions = { nul: 0, control: 0, ambiguous: 1, vs15: 2 };
+  private opts = ucWidthOptions({ vs15: 2 });
   public readonly version = '17';
 
   public wcwidth(cp: number): 0 | 1 | 2 {
     // stateless wcwidth(cp) can't account for ZWJ/VS16/combining; it's here only
     // because the interface asked for it. For tests, measure strings via ucWidth(str)
     // instead of single codepoints.
-    return ucWidthStep(cp, { clusterWidth: 0 }, this.opts).state.clusterWidth as 0 | 1 | 2;
+    return ucWidthStep(cp, this.opts).state.clusterWidth;
   }
 
   public charProperties(cp: number, preceding: number): number {
     const prevState = unpackState(preceding);
-    const { shouldJoin, state } = ucWidthStep(cp, prevState, this.opts);
+    const { shouldJoin, state } = ucWidthStep(cp, this.opts, prevState);
     const stateValue = packState(state);
 
     return UnicodeService.createPropertyValue(stateValue, state.clusterWidth, shouldJoin);
@@ -46,9 +45,8 @@ const p4 = (x: number)  => x & 0xF;
  * bits 12..13 : g.lastProps.incb (2 bits)
  * bit      14 : g.lastProps.ep
  */
-export function packState(state: UcWidthStepState): number {
-  const m = state.m ?? INIT_MEASURE_STATE;
-  const g = state.g ?? INIT_GRAPHEME_STATE;
+export function packState(state: UcWidthState): number {
+  const { m, g } = state;
 
   let x = 0;
   x |= p1(m.canNarrowVs15)    << 0;
@@ -64,7 +62,7 @@ export function packState(state: UcWidthStepState): number {
   return x;
 }
 
-export function unpackState(prev: number): UcWidthStepState {
+export function unpackState(prev: number): UcWidthState {
   const clusterWidth = UnicodeService.extractWidth(prev);
   const x = UnicodeService.extractCharKind(prev);
 
@@ -93,3 +91,15 @@ export function unpackState(prev: number): UcWidthStepState {
     },
   };
 }
+
+type IncbState = UcWidthState['g']['incbState'];
+type Gcb = UcWidthState['g']['lastProps']['gcb'];
+
+function isGcb(x: number): x is Gcb {
+  return x >= 0 && x <= 13;
+}
+
+function isIncbState(x: number): x is IncbState {
+  return x >= 0 && x <= 2;
+}
+

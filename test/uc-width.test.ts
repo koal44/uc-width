@@ -1,23 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import {
-  UC_WIDTH_DEFAULTS,
+  ucWidthOptions,
   ucWidthStep,
   type UcWidthStepResult,
   type UcWidthOptions,
-  type UcWidthStepState,
+  type UcWidthState,
   ucWidth,
 } from '../src/uc-width';
 
-type Step = UcWidthStepResult & { cp: number; };
-
-function runSteps(str: string, opts: UcWidthOptions = UC_WIDTH_DEFAULTS): Step[] {
-  let state: UcWidthStepState = { clusterWidth: 0 };
-  const out: Step[] = [];
+function runSteps(str: string, opts: Partial<UcWidthOptions> = {}): UcWidthStepResult[] {
+  const fullOpts = ucWidthOptions(opts);
+  let state: UcWidthState | undefined = undefined;
+  const out: UcWidthStepResult[] = [];
 
   for (const ch of str) {
     const cp = ch.codePointAt(0)!;
-    const res = ucWidthStep(cp, state, opts);
-    out.push({ cp, ...res });
+    const res = ucWidthStep(cp, fullOpts, state);
+    out.push(res);
     state = res.state;
   }
 
@@ -25,7 +24,7 @@ function runSteps(str: string, opts: UcWidthOptions = UC_WIDTH_DEFAULTS): Step[]
 }
 
 // summarize steps
-function summarizeSteps(str: string, opts: UcWidthOptions = UC_WIDTH_DEFAULTS) {
+function summarizeSteps(str: string, opts: Partial<UcWidthOptions> = {}) {
   const steps = runSteps(str, opts);
 
   return {
@@ -174,7 +173,7 @@ describe('ucWidthStep()', () => {
   });
 
   it('VS15 is configurable and does not have to narrow emoji', () => {
-    const s = summarizeSteps('\u{1F408}\uFE0E', { ...UC_WIDTH_DEFAULTS, vs15: 2 }); // CAT + VS15
+    const s = summarizeSteps('\u{1F408}\uFE0E', { vs15: 2 }); // CAT + VS15
 
     expect(s.shouldJoins).toEqual([false, true]);
     expect(s.clusterWidths).toEqual([2, 2]); // stays wide
@@ -189,7 +188,7 @@ describe('ucWidthStep()', () => {
 
   it('ambiguous=2: ™ measures wide; FE0F does not make it wider than 2', () => {
     const str = '\u2122\uFE0F'; // ™ + VS16
-    const s = summarizeSteps(str, { ...UC_WIDTH_DEFAULTS, ambiguous: 2 });
+    const s = summarizeSteps(str, { ambiguous: 2 });
 
     // cluster width must end up 2, regardless of what deltaWidth reports.
     expect(s.clusterWidths).toEqual([2, 2]);
@@ -198,7 +197,7 @@ describe('ucWidthStep()', () => {
 
   it('ambiguous=1: ™ starts narrow; FE0F widens it to 2', () => {
     const str = '\u2122\uFE0F';
-    const s = summarizeSteps(str, { ...UC_WIDTH_DEFAULTS, ambiguous: 1 });
+    const s = summarizeSteps(str, { ambiguous: 1 });
 
     expect(s.clusterWidths).toEqual([1, 2]);
     expect(ucWidth(str, { ambiguous: 1 })).toBe(2);

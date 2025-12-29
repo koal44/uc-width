@@ -1,17 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as GB from './gen/grapheme-break-test';
-import {
-  GCB, getGraphemeProps, type GraphemeProps, graphemeStep, type GraphemeStepState, INCB,
-} from '../src/grapheme';
+import { fmtProps, getGraphemeProps, graphemeStep, type GraphemeState } from '../src/grapheme';
 import { hexToStr } from '../src/utils';
-
-const GCB_NAME = Object.fromEntries(
-  Object.entries(GCB).map(([k, v]) => [v, k] as const)
-) as Record<number, string>;
-
-const INCB_NAME = Object.fromEntries(
-  Object.entries(INCB).map(([k, v]) => [v, k] as const)
-) as Record<number, string>;
 
 function fmtMark(m: number): string {
   if (m === GB.GB_BREAK) return '÷';
@@ -31,12 +21,7 @@ function dumpSeq(seq: number[]): string {
   return parts.join(' ');
 }
 
-function fmtProps(p?: GraphemeProps) {
-  if (!p) return '<none>';
-  return `gcb=${GCB_NAME[p.gcb]} incb=${INCB_NAME[p.incb]} ep=${p.ep}`;
-}
-
-function fmtState(s?: GraphemeStepState) {
+function fmtState(s?: GraphemeState) {
   if (!s) return '<none>';
   return `riOdd=${s.riOdd}`;
 }
@@ -53,7 +38,7 @@ describe('graphemeStep()', () => {
       expect(seq[0], `Expected ÷ at start\n${ctx0}`).toBe(GB.GB_BREAK);
       expect(seq[seq.length - 1], `Expected ÷ at end\n${ctx0}`).toBe(GB.GB_BREAK);
 
-      let state: GraphemeStepState | undefined;
+      let state: GraphemeState | undefined;
 
       for (let j = 1; j < seq.length; j += 2) {
         const cp = seq[j];
