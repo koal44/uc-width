@@ -1,23 +1,26 @@
 // Auto-generated file. DO NOT EDIT BY HAND.
-// Source: scripts/gen-uc-tables.ts
-// gen-date=2025-12-19
+// Source: scripts/gen-tables.ts
+// gen-date=2025-12-30
 
 import type { Range } from '../range';
 
 // Grapheme_Cluster_Break=CR [ranges=1; codePoints=1]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const CR: Range[] = [
   { start: 0x000d, end: 0x000d },
 ] as const;
 
 // Grapheme_Cluster_Break=LF [ranges=1; codePoints=1]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const LF: Range[] = [
   { start: 0x000a, end: 0x000a },
 ] as const;
 
 // Grapheme_Cluster_Break=Control [ranges=19; codePoints=3893]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const CONTROL: Range[] = [
   { start: 0x0000, end: 0x0009 },
   { start: 0x000b, end: 0x000c },
@@ -42,6 +45,7 @@ export const CONTROL: Range[] = [
 
 // Grapheme_Cluster_Break=Extend [ranges=384; codePoints=2237]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const EXTEND: Range[] = [
   { start: 0x0300, end: 0x036f },
   { start: 0x0483, end: 0x0489 },
@@ -431,18 +435,21 @@ export const EXTEND: Range[] = [
 
 // Grapheme_Cluster_Break=ZWJ [ranges=1; codePoints=1]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const ZWJ: Range[] = [
   { start: 0x200d, end: 0x200d },
 ] as const;
 
 // Grapheme_Cluster_Break=Regional_Indicator [ranges=1; codePoints=26]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const REGIONAL_INDICATOR: Range[] = [
   { start: 0x1f1e6, end: 0x1f1ff },
 ] as const;
 
 // Grapheme_Cluster_Break=Prepend [ranges=15; codePoints=27]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const PREPEND: Range[] = [
   { start: 0x0600, end: 0x0605 },
   { start: 0x06dd, end: 0x06dd },
@@ -463,6 +470,7 @@ export const PREPEND: Range[] = [
 
 // Grapheme_Cluster_Break=SpacingMark [ranges=158; codePoints=381]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const SPACING_MARK: Range[] = [
   { start: 0x0903, end: 0x0903 },
   { start: 0x093b, end: 0x093b },
@@ -626,6 +634,7 @@ export const SPACING_MARK: Range[] = [
 
 // Grapheme_Cluster_Break=L [ranges=2; codePoints=125]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const L: Range[] = [
   { start: 0x1100, end: 0x115f },
   { start: 0xa960, end: 0xa97c },
@@ -633,6 +642,7 @@ export const L: Range[] = [
 
 // Grapheme_Cluster_Break=V [ranges=4; codePoints=100]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const V: Range[] = [
   { start: 0x1160, end: 0x11a7 },
   { start: 0xd7b0, end: 0xd7c6 },
@@ -642,6 +652,7 @@ export const V: Range[] = [
 
 // Grapheme_Cluster_Break=T [ranges=2; codePoints=137]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const T: Range[] = [
   { start: 0x11a8, end: 0x11ff },
   { start: 0xd7cb, end: 0xd7fb },
@@ -649,6 +660,7 @@ export const T: Range[] = [
 
 // Grapheme_Cluster_Break=LV [ranges=399; codePoints=399]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const LV: Range[] = [
   { start: 0xac00, end: 0xac00 },
   { start: 0xac1c, end: 0xac1c },
@@ -1053,6 +1065,7 @@ export const LV: Range[] = [
 
 // Grapheme_Cluster_Break=LVT [ranges=399; codePoints=10773]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt
+// Unicode 17.0.0 (2025-06-30, 06:20:23 GMT)
 export const LVT: Range[] = [
   { start: 0xac01, end: 0xac1b },
   { start: 0xac1d, end: 0xac37 },
@@ -1457,6 +1470,7 @@ export const LVT: Range[] = [
 
 // Emoji property Extended_Pictographic (for GB11) [ranges=156; codePoints=2848]
 // https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-data.txt
+// Unicode 17.0 (2025-07-25, 17:54:31 GMT)
 export const EXTENDED_PICTOGRAPHIC: Range[] = [
   { start: 0x00a9, end: 0x00a9 },
   { start: 0x00ae, end: 0x00ae },
@@ -1618,6 +1632,7 @@ export const EXTENDED_PICTOGRAPHIC: Range[] = [
 
 // Indic_Conjunct_Break=Consonant (GB9c) [ranges=76; codePoints=911]
 // https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt
+// Unicode 17.0.0 (2025-07-30, 23:55:08 GMT)
 export const INCB_CONSONANT: Range[] = [
   { start: 0x0915, end: 0x0939 },
   { start: 0x0958, end: 0x095f },
@@ -1699,6 +1714,7 @@ export const INCB_CONSONANT: Range[] = [
 
 // Indic_Conjunct_Break=Extend (GB9c) [ranges=377; codePoints=2217]
 // https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt
+// Unicode 17.0.0 (2025-07-30, 23:55:08 GMT)
 export const INCB_EXTEND: Range[] = [
   { start: 0x0300, end: 0x036f },
   { start: 0x0483, end: 0x0489 },
@@ -2081,6 +2097,7 @@ export const INCB_EXTEND: Range[] = [
 
 // Indic_Conjunct_Break=Linker (GB9c) [ranges=20; codePoints=20]
 // https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt
+// Unicode 17.0.0 (2025-07-30, 23:55:08 GMT)
 export const INCB_LINKER: Range[] = [
   { start: 0x094d, end: 0x094d },
   { start: 0x09cd, end: 0x09cd },

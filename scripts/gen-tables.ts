@@ -37,7 +37,13 @@ type FileBucket = {
   path: string;
   lines: string[];
   needsRangeImport: boolean;
-}
+};
+
+type Version = {
+  ver: string;
+  date: string;
+  fromReadme: boolean;
+};
 
 const UCD_URL =           'https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt';
 const EAW_URL =           'https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt';
@@ -47,7 +53,16 @@ const GRAPHEME_URL =      'https://www.unicode.org/Public/UCD/latest/ucd/auxilia
 const EMOJI_DATA_URL =    'https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-data.txt';
 const DERIVED_CORE_URL =  'https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt';
 const BREAK_TEST_URL =    'https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakTest.txt';
+const README_URL =        'https://www.unicode.org/Public/UCD/latest/ucd/ReadMe.txt';
 
+// versioning
+const versionsByUrl = new Map<string, Version>();
+const HEADERLESS_URLS = new Set<string>([
+  UCD_URL,
+]);
+let readmeTxt: string | null = null;
+
+const VERSION_PATH = 'src/gen/unicode-version.ts';
 const WC_TABLES_PATH = 'src/gen/wc-tables.ts';
 const GRAPHEME_TABLES_PATH = 'src/gen/grapheme-tables.ts';
 
@@ -230,9 +245,9 @@ const graphemeSpecs: RangeSpec[] = (() => {
   ];
 })();
 
-// wcwidth (Kuhn/Quast lineage): EAW + marks + controls + emoji
+// wcwidth (Kuhn/Quast lineage): EAW + zero-width + controls + emoji
 const wcSpecs: RangeSpec[] = (() => {
-  const ctrl: RangeSpec = {
+  const control: RangeSpec = {
     name: 'CONTROL_RANGES',
     kind: 'range',
     url: UCD_URL,
@@ -241,11 +256,11 @@ const wcSpecs: RangeSpec[] = (() => {
     path: WC_TABLES_PATH,
   };
 
-  const zwMarks: RangeSpec = {
-    name: 'ZW_MARK_RANGES',
+  const zeroWidth: RangeSpec = {
+    name: 'ZERO_WIDTH_RANGES',
     kind: 'range',
     url: UCD_URL,
-    parser: (line) => parseLine( line, (_cpField, fields, _comment) =>
+    parser: (line) => parseLine(line, (_cpField, fields, _comment) =>
       /^(Mn|Me|Mc|Cf|Zl|Zp)$/.test(fields[1]) ||
       (fields[1] === 'Sk' && fields[0].startsWith('EMOJI MODIFIER'))
     ),
@@ -259,15 +274,15 @@ const wcSpecs: RangeSpec[] = (() => {
     path: WC_TABLES_PATH,
   };
 
-  const eawWideFull: RangeSpec = {
-    name: 'EAW_WIDE_FULL_RANGES',
+  const eawWide: RangeSpec = {
+    name: 'EAW_WIDE_RANGES',
     kind: 'range',
     url: EAW_URL,
     parser: (line) => parseLine(line, (_cpField, fields, _comment) => /^(W|F)$/.test(fields[0])),
-    comment: 'EastAsianWidth Wide/Fullwidth',
+    comment: 'EastAsianWidth Wide (W/F)',
     exclude: () => {
-      if (!zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
-      return zwMarks.generated;
+      if (!zeroWidth.generated) throw new Error('zeroWidth.generated is not yet populated');
+      return zeroWidth.generated;
     },
     path: WC_TABLES_PATH,
   };
@@ -279,14 +294,14 @@ const wcSpecs: RangeSpec[] = (() => {
     parser: (line) => parseLine(line, (_cpField, fields, _comment) => fields[0] === 'A'),
     comment: 'EastAsianWidth Ambiguous',
     exclude: () => {
-      if (!zwMarks.generated) throw new Error('zwMarks.generated is not yet populated');
-      return zwMarks.generated;
+      if (!zeroWidth.generated) throw new Error('zeroWidth.generated is not yet populated');
+      return zeroWidth.generated;
     },
     path: WC_TABLES_PATH,
   };
 
-  const emojiVS16: RangeSpec = {
-    name: 'EMOJI_V16_RANGES',
+  const vs16CanWiden: RangeSpec = {
+    name: 'VS16_CAN_WIDEN_RANGES',
     kind: 'range',
     url: EMOJI_VS_SEQ_URL,
     parser: (line) => {
@@ -297,14 +312,14 @@ const wcSpecs: RangeSpec[] = (() => {
     comment: 'Base code points that participate in emoji presentation sequences (VS16=FE0F)',
     exclude: () => {
       // VS16 emoji should only widen narrow bases, so exclude W/F bases.
-      if (!eawWideFull.generated) throw new Error('eawWideFull.generated is not yet populated');
-      return eawWideFull.generated;
+      if (!eawWide.generated) throw new Error('eawWide.generated is not yet populated');
+      return eawWide.generated;
     },
     path: WC_TABLES_PATH,
   };
 
-  const emojiVS15: RangeSpec = {
-    name: 'EMOJI_V15_RANGES',
+  const vs15CanNarrow: RangeSpec = {
+    name: 'VS15_CAN_NARROW_RANGES',
     kind: 'range',
     url: EMOJI_VS_SEQ_URL,
     parser: (line) => {
@@ -314,14 +329,14 @@ const wcSpecs: RangeSpec[] = (() => {
     },
     comment: 'Base code points that participate in text presentation sequences (VS15=FE0E)',
     exclude: () => {
-      if (!emojiVS16.generated) throw new Error('emojiVS16.generated is not yet populated');
-      return emojiVS16.generated;
+      if (!vs16CanWiden.generated) throw new Error('vs16CanWiden.generated is not yet populated');
+      return vs16CanWiden.generated;
     },
     path: WC_TABLES_PATH,
   };
 
   // Note: order matters, later specs refer to .generated of earlier ones via include/exclude.
-  return [ctrl, zwMarks, eawWideFull, eawAmbiguous, emojiVS16, emojiVS15];
+  return [control, zeroWidth, eawWide, eawAmbiguous, vs16CanWiden, vs15CanNarrow];
 })();
 
 // Grapheme break test sequences use "÷" and "×" to indicate break points
@@ -330,7 +345,7 @@ const GB_NOBREAK = 0x110001;  // ×
 
 const testSpecs: SeqSpec[] = (() => {
   const emojiZwjSeq: SeqSpec = {
-    name: 'EMOJI_ZWJ_SEQ_RANGES',
+    name: 'EMOJI_ZWJ_SEQUENCES',
     kind: 'seq',
     url: EMOJI_ZWJ_SEQ_URL,
     parser: (line) => {
@@ -341,16 +356,16 @@ const testSpecs: SeqSpec[] = (() => {
     path: 'test/gen/emoji-zwj-seq.ts',
   };
 
-  const emojiVs16Seq: SeqSpec = {
-    name: 'EMOJI_VS16_SEQUENCES',
+  const emojiVsSeq: SeqSpec = {
+    name: 'EMOJI_VS_SEQUENCES',
     kind: 'seq',
     url: EMOJI_VS_SEQ_URL,
     parser: (line) => {
       const seq = parseLine(line, (_cpField, _fields, _comment) => true, true);
       return seq;
     },
-    comment: 'Emoji Variation16 sequences',
-    path: 'test/gen/emoji-vs16-seq.ts',
+    comment: 'Emoji variation sequences (VS15/VS16)',
+    path: 'test/gen/emoji-vs-seq.ts',
   };
 
   const graphemeBreakTest: SeqSpec = {
@@ -370,7 +385,7 @@ const testSpecs: SeqSpec[] = (() => {
     ],
   };
 
-  return [emojiZwjSeq, emojiVs16Seq, graphemeBreakTest];
+  return [emojiZwjSeq, emojiVsSeq, graphemeBreakTest];
 })();
 
 await main().catch((err) => {
@@ -393,6 +408,8 @@ async function main() {
     const b = getBucket(spec.path);
     if (spec.rawCode) b.lines.push(...spec.rawCode);
     const csv = await fetchCsv(spec.url);
+    const version = await parseCsvVersion(csv, spec.url);
+    versionsByUrl.set(spec.url, version);
 
     if (spec.kind === 'range') {
       const ranges = parseCsv(csv, spec.parser);
@@ -406,25 +423,20 @@ async function main() {
       b.needsRangeImport = true;
 
       b.lines.push(
-        ...formatTsSpec(spec.name, spec.url, normRanges, spec.comment)
+        ...formatTsSpec(spec.name, spec.url, normRanges, spec.comment, version),
       );
 
     } else {
       const seqs = parseSeqCsv(csv, spec.parser);
       b.lines.push(
-        ...formatTsSeqSpec(spec.name, spec.url, seqs, spec.comment),
+        ...formatTsSeqSpec(spec.name, spec.url, seqs, spec.comment, version),
       );
     }
   }
 
   for (const b of buckets.values()) {
     const outPath = resolve(process.cwd(), b.path);
-    const header: string[] = [
-      '// Auto-generated file. DO NOT EDIT BY HAND.',
-      '// Source: scripts/gen-uc-tables.ts',
-      `// gen-date=${new Date().toISOString().slice(0, 10)}`,
-      '',
-    ];
+    const header = autoGenHeader();
 
     const imports: string[] = [];
     if (b.needsRangeImport) {
@@ -434,23 +446,70 @@ async function main() {
       imports.push(`import type { Range } from '${importFrom}';`, '');
     }
 
-    const next = [...header, ...imports, ...b.lines].join('\n');
+    writeGenerated(outPath, [...header, ...imports, ...b.lines]);
+  }
 
-    let prev: string | null = null;
-    try {
-      prev = readFileSync(outPath, 'utf-8');
-    } catch {
-      // file doesn't exist yet
-    }
+  // Write unicode-version.ts
+  {
+    const outPath = resolve(process.cwd(), VERSION_PATH);
+    const header = autoGenHeader();
 
-    const stripGenDate = (s: string) => s.replace(/^\/\/ gen-date=.*\r?\n/m, '');
-    const changed = prev === null || stripGenDate(prev) !== stripGenDate(next);
-    if (changed) {
-      writeFileSync(outPath, next, 'utf-8');
-      console.log(`[gen-uc-tables] Wrote ${b.path}`);
-    } else {
-      console.log(`[gen-uc-tables] Unchanged ${b.path}`);
+    readmeTxt ??= await fetchCsv(README_URL);
+    const release = await parseCsvVersion(readmeTxt, README_URL);
+
+    const releaseLines: string[] = [
+      'export const UNICODE_RELEASE = {',
+      `  version: '${release.ver}',`,
+      `  date: '${release.date}',`,
+      '} as const;',
+      '',
+    ];
+
+    const sourceLines: string[] = [
+      'type UnicodeSource = { url: string; ver: string; date: string; fromReadme: boolean; };',
+      '',
+      'export const UNICODE_SOURCES: UnicodeSource[] = [',
+    ];
+    const entries = [...versionsByUrl.entries()].sort(([a], [b]) => a.localeCompare(b));
+    for (const [url, v] of entries) {
+      sourceLines.push(
+        '  {',
+        `    url: '${url}',`,
+        `    ver: '${v.ver}',`,
+        `    date: '${v.date}',`,
+        `    fromReadme: ${v.fromReadme},`,
+        '  },',
+      );
     }
+    sourceLines.push('];', '');
+
+    writeGenerated(outPath, [...header, ...releaseLines, ...sourceLines]);
+  }
+}
+
+function autoGenHeader(): string[] {
+  return [
+    '// Auto-generated file. DO NOT EDIT BY HAND.',
+    '// Source: scripts/gen-tables.ts',
+    `// gen-date=${new Date().toISOString().slice(0, 10)}`,
+    '',
+  ];
+}
+
+function writeGenerated(outPath: string, lines: string[]) {
+  const next = lines.join('\n');
+
+  let prev: string | null = null;
+  try { prev = readFileSync(outPath, 'utf-8'); } catch { /* file doesn't exist yet */ }
+
+  const stripGenDate = (s: string) => s.replace(/^\/\/ gen-date=.*\r?\n/m, '');
+  const changed = prev === null || stripGenDate(prev) !== stripGenDate(next);
+
+  if (changed) {
+    writeFileSync(outPath, next, 'utf-8');
+    console.log(`[gen-tables] Wrote ${relative(process.cwd(), outPath)}`);
+  } else {
+    console.log(`[gen-tables] Unchanged ${relative(process.cwd(), outPath)}`);
   }
 }
 
@@ -460,6 +519,47 @@ async function fetchCsv(url: string): Promise<string> {
     throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
   }
   return await res.text();
+}
+
+async function parseCsvVersion(csv: string, url: string): Promise<Version> {
+  const fromReadme = HEADERLESS_URLS.has(url);
+  if (fromReadme) {
+    readmeTxt ??= await fetchCsv(README_URL);
+    csv = readmeTxt;
+  }
+
+  const lines = csv.split(/\r?\n/);
+
+  let date: string | undefined;
+  let ver: string | undefined;
+
+  for (let i = 0; i < Math.min(lines.length, 80); i++) {
+    const line = lines[i];
+
+    // # DerivedCoreProperties-17.0.0.txt
+    const mFileVer = line.match(/^#.*-(\d+\.\d+\.\d+)\.txt\b/);
+    if (mFileVer) ver ??= mFileVer[1];
+
+    // # Version: 17.0
+    const mVer = line.match(/^#\s*Version:\s*(\d+\.\d+(?:\.\d+)?)\b/);
+    if (mVer) ver ??= mVer[1];
+
+    // readme version "Version 17.0.0 of the Unicode Standard"
+    const rVer = line.match(/\bVersion\s+(\d+\.\d+\.\d+)\s+of the Unicode Standard/);
+    if (rVer) ver = rVer[1];
+
+    // # Date: ...
+    const mDate = line.match(/^#\s*Date:\s*(.+)\s*$/);
+    if (mDate) date ??= mDate[1];
+
+    // Stop early once we have a version and (optionally) date
+    if (ver && date) break;
+  }
+
+  if (!ver) throw new Error(`Could not parse version from header for ${url}`);
+  if (!date) throw new Error(`Could not parse date from header for ${url}`);
+
+  return { ver, date, fromReadme };
 }
 
 function parseCsv(csv: string, parseLine?: LineParserToRange): Range[] {
@@ -491,13 +591,18 @@ function parseSeqCsv(csv: string, parseLine: LineParserToSeq): CPSeq[] {
   return seqs;
 }
 
-function formatTsSpec(name: string, url: string, ranges: Range[], comment: string): string[] {
+function formatVersion(m: Version): string {
+  return `Unicode ${m.ver} (${m.date})${m.fromReadme ? ' -- via ReadMe' : ''}`;
+}
+
+function formatTsSpec(name: string, url: string, ranges: Range[], comment: string, version: Version): string[] {
   const out: string[] = [];
 
   const cpCount = ranges.reduce((sum, r) => sum + (r.end - r.start + 1), 0);
   out.push(
     `// ${comment} [ranges=${ranges.length}; codePoints=${cpCount}]`,
     `// ${url}`,
+    `// ${formatVersion(version)}`,
   );
 
   out.push(`export const ${name}: Range[] = [`);
@@ -512,12 +617,13 @@ function formatTsSpec(name: string, url: string, ranges: Range[], comment: strin
   return out;
 }
 
-function formatTsSeqSpec(name: string, url: string, seqs: CPSeq[], comment: string): string[] {
+function formatTsSeqSpec(name: string, url: string, seqs: CPSeq[], comment: string, version: Version): string[] {
   const out: string[] = [];
 
   out.push(
     `// ${comment} [sequences=${seqs.length}]`,
     `// ${url}`,
+    `// ${formatVersion(version)}`,
   );
 
   out.push(`export const ${name}: number[][] = [`);

@@ -121,11 +121,13 @@ type EpState =
   | 1 // \p{Extended_Pictographic}
   | 2 // \p{Extended_Pictographic} Extend*
   | 3 // \p{Extended_Pictographic} Extend* ZWJ
+  ;
 
 type IncbState =
   | 0 // not tracking (pattern not active)
   | 1 // seen a Consonant in this cluster; no Linker yet
   | 2 // seen Consonant ... Linker ... (and still only Extend/Linker since)
+  ;
 
 export type GraphemeState = {
   started: boolean;

@@ -50,7 +50,7 @@ export function ucWidthOptions(overrides: Partial<UcWidthOptions> = {}): UcWidth
 type MeasureState = {
   canNarrowVs15: boolean;
   canWidenVs16: boolean;
-}
+};
 
 const INIT_MEASURE_STATE: MeasureState = {
   canNarrowVs15: false,
@@ -60,28 +60,28 @@ const INIT_MEASURE_STATE: MeasureState = {
 type MeasureStepResult = {
   deltaWidth: number;
   state: MeasureState;
-}
+};
 
 let _controlTable: RangeTable | null = null;
 let _zeroWidthTable: RangeTable | null = null;
 let _wideTable: RangeTable | null = null;
 let _ambiguousTable: RangeTable | null = null;
-let _emojiVs16Table: RangeTable | null = null;
-let _emojiVs16NoAmbTable: RangeTable | null = null;
+let _vs16CanWidenTable: RangeTable | null = null;
+let _vs16CanWidenNoAmbTable: RangeTable | null = null;
 let _emojiVs15Table: RangeTable | null = null;
 
 const TABLES = {
   get control(): RangeTable { return _controlTable ??= new RangeTable(UC.CONTROL_RANGES); },
-  get zeroWidth(): RangeTable { return _zeroWidthTable ??= new RangeTable([...UC.ZW_MARK_RANGES]); },
-  get wide(): RangeTable { return _wideTable ??= new RangeTable([...UC.EAW_WIDE_FULL_RANGES]); },
+  get zeroWidth(): RangeTable { return _zeroWidthTable ??= new RangeTable([...UC.ZERO_WIDTH_RANGES]); },
+  get wide(): RangeTable { return _wideTable ??= new RangeTable([...UC.EAW_WIDE_RANGES]); },
   get ambiguous(): RangeTable { return _ambiguousTable ??= new RangeTable(UC.EAW_AMBIGUOUS_RANGES); },
-  get emojiVs16Narrow(): RangeTable { return _emojiVs16Table ??= new RangeTable(UC.EMOJI_V16_RANGES); },
-  get emojiVs16NarrowNoAmb(): RangeTable {
-    return _emojiVs16NoAmbTable ??= new RangeTable(
-      subtractRanges(UC.EMOJI_V16_RANGES, UC.EAW_AMBIGUOUS_RANGES),
+  get vs16CanWiden(): RangeTable { return _vs16CanWidenTable ??= new RangeTable(UC.VS16_CAN_WIDEN_RANGES); },
+  get vs16CanWidenNoAmb(): RangeTable {
+    return _vs16CanWidenNoAmbTable ??= new RangeTable(
+      subtractRanges(UC.VS16_CAN_WIDEN_RANGES, UC.EAW_AMBIGUOUS_RANGES),
     );
   },
-  get emojiVs15Wide(): RangeTable { return _emojiVs15Table ??= new RangeTable(UC.EMOJI_V15_RANGES); },
+  get emojiVs15Wide(): RangeTable { return _emojiVs15Table ??= new RangeTable(UC.VS15_CAN_NARROW_RANGES); },
 };
 
 export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number {
@@ -166,7 +166,7 @@ function measureStep(cp: number, opts: UcWidthOptions, state?: MeasureState): Me
 
   canNarrowVs15 = TABLES.emojiVs15Wide.has(cp);
   canWidenVs16 = opts.ambiguous === 1 ?
-    TABLES.emojiVs16Narrow.has(cp) : TABLES.emojiVs16NarrowNoAmb.has(cp);
+    TABLES.vs16CanWiden.has(cp) : TABLES.vs16CanWidenNoAmb.has(cp);
 
   return { deltaWidth, state: { canNarrowVs15, canWidenVs16 } };
 }

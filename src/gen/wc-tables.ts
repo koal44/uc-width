@@ -1,11 +1,12 @@
 // Auto-generated file. DO NOT EDIT BY HAND.
-// Source: scripts/gen-uc-tables.ts
-// gen-date=2025-12-19
+// Source: scripts/gen-tables.ts
+// gen-date=2025-12-30
 
 import type { Range } from '../range';
 
 // C0/C1 control characters, GC=Cc [ranges=2; codePoints=65]
 // https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt
+// Unicode 17.0.0 (2025-08-15) -- via ReadMe
 export const CONTROL_RANGES: Range[] = [
   { start: 0x0000, end: 0x001f },
   { start: 0x007f, end: 0x009f },
@@ -13,7 +14,8 @@ export const CONTROL_RANGES: Range[] = [
 
 // Zero-width code points: Me/Mn/Mc/Cf/Zl/Zp + emoji skin-tone modifiers + Hangul Jamo vowels/trails [ranges=342; codePoints=2959]
 // https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt
-export const ZW_MARK_RANGES: Range[] = [
+// Unicode 17.0.0 (2025-08-15) -- via ReadMe
+export const ZERO_WIDTH_RANGES: Range[] = [
   { start: 0x0300, end: 0x036f },
   { start: 0x0483, end: 0x0489 },
   { start: 0x0591, end: 0x05bd },
@@ -358,9 +360,10 @@ export const ZW_MARK_RANGES: Range[] = [
   { start: 0xe0100, end: 0xe01ef },
 ] as const;
 
-// EastAsianWidth Wide/Fullwidth [ranges=125; codePoints=182860]
+// EastAsianWidth Wide (W/F) [ranges=125; codePoints=182860]
 // https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt
-export const EAW_WIDE_FULL_RANGES: Range[] = [
+// Unicode 17.0.0 (2025-07-24, 00:12:54 GMT)
+export const EAW_WIDE_RANGES: Range[] = [
   { start: 0x1100, end: 0x115f },
   { start: 0x231a, end: 0x231b },
   { start: 0x2329, end: 0x232a },
@@ -490,6 +493,7 @@ export const EAW_WIDE_FULL_RANGES: Range[] = [
 
 // EastAsianWidth Ambiguous [ranges=176; codePoints=138371]
 // https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt
+// Unicode 17.0.0 (2025-07-24, 00:12:54 GMT)
 export const EAW_AMBIGUOUS_RANGES: Range[] = [
   { start: 0x00a1, end: 0x00a1 },
   { start: 0x00a4, end: 0x00a4 },
@@ -671,7 +675,8 @@ export const EAW_AMBIGUOUS_RANGES: Range[] = [
 
 // Base code points that participate in emoji presentation sequences (VS16=FE0F) [ranges=113; codePoints=213]
 // https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-variation-sequences.txt
-export const EMOJI_V16_RANGES: Range[] = [
+// Unicode 17.0 (2025-01-30, 21:48:29 GMT)
+export const VS16_CAN_WIDEN_RANGES: Range[] = [
   { start: 0x0023, end: 0x0023 },
   { start: 0x002a, end: 0x002a },
   { start: 0x0030, end: 0x0039 },
@@ -789,7 +794,8 @@ export const EMOJI_V16_RANGES: Range[] = [
 
 // Base code points that participate in text presentation sequences (VS15=FE0E) [ranges=91; codePoints=158]
 // https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-variation-sequences.txt
-export const EMOJI_V15_RANGES: Range[] = [
+// Unicode 17.0 (2025-01-30, 21:48:29 GMT)
+export const VS15_CAN_NARROW_RANGES: Range[] = [
   { start: 0x231a, end: 0x231b },
   { start: 0x23e9, end: 0x23ec },
   { start: 0x23f0, end: 0x23f0 },

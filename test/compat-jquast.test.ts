@@ -14,8 +14,8 @@
 
 import { describe, expect, test } from 'vitest';
 import { ucWidth, type UcWidthOptions } from '../src/uc-width';
-import { EMOJI_ZWJ_SEQ_RANGES } from './gen/emoji-zwj-seq';
-import { EMOJI_VS16_SEQUENCES } from './gen/emoji-vs16-seq';
+import { EMOJI_ZWJ_SEQUENCES } from './gen/emoji-zwj-seq';
+import { EMOJI_VS_SEQUENCES } from './gen/emoji-vs-seq';
 import { hexToStr } from '../src/utils';
 
 function repeat<T>(pattern: T[], times: number): T[] {
@@ -166,7 +166,7 @@ describe('wcWidth compatibility with JQuast', () => {
   });
 
   test('test_recommended_emoji_zwj_sequences', () => {
-    for (const [index, cps] of EMOJI_ZWJ_SEQ_RANGES.entries()) {
+    for (const [index, cps] of EMOJI_ZWJ_SEQUENCES.entries()) {
       const phrase = String.fromCodePoint(...cps);
       const width = ucWidth(phrase);
       expect(width, `FAILED: emoji ZWJ seq #${index}: ${hexToStr(cps)}), width=${width}, widthArr=[${widthArray(phrase).join(', ')}])`).toBe(2);
@@ -174,7 +174,7 @@ describe('wcWidth compatibility with JQuast', () => {
   });
 
   test('test_recommended_variation_16_sequences', () => {
-    for (const [index, cps] of EMOJI_VS16_SEQUENCES.entries()) {
+    for (const [index, cps] of EMOJI_VS_SEQUENCES.entries()) {
       const phrase = String.fromCodePoint(...cps);
       if (!phrase.includes('\uFE0F')) continue;
 

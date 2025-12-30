@@ -1,12 +1,13 @@
 // Auto-generated file. DO NOT EDIT BY HAND.
-// Source: scripts/gen-uc-tables.ts
-// gen-date=2025-12-19
+// Source: scripts/gen-tables.ts
+// gen-date=2025-12-30
 
 export const GB_BREAK = 0x110000;    // ÷
 export const GB_NOBREAK = 0x110001;  // ×
 
 // Grapheme Break Test sequences [sequences=766]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakTest.txt
+// Unicode 17.0.0 (2025-03-24, 14:45:55 GMT)
 export const GRAPHEME_BREAK_TEST: number[][] = [
   [0x110000, 0x000d, 0x110000, 0x000d, 0x110000],
   [0x110000, 0x000d, 0x110000, 0x0308, 0x110000, 0x000d, 0x110000],

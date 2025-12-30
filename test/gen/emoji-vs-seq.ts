@@ -1,10 +1,11 @@
 // Auto-generated file. DO NOT EDIT BY HAND.
-// Source: scripts/gen-uc-tables.ts
-// gen-date=2025-12-10
+// Source: scripts/gen-tables.ts
+// gen-date=2025-12-30
 
-// Emoji Variation16 sequences [sequences=742]
+// Emoji variation sequences (VS15/VS16) [sequences=742]
 // https://www.unicode.org/Public/UCD/latest/ucd/emoji/emoji-variation-sequences.txt
-export const EMOJI_VS16_SEQUENCES: number[][] = [
+// Unicode 17.0 (2025-01-30, 21:48:29 GMT)
+export const EMOJI_VS_SEQUENCES: number[][] = [
   [0x0023, 0xfe0e],
   [0x0023, 0xfe0f],
   [0x002a, 0xfe0e],

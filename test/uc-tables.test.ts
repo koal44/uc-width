@@ -5,11 +5,11 @@ import * as WC from '../src/gen/wc-tables';
 describe('unicode width tables', () => {
   const TABLES: { name: string; ranges: readonly Range[]; }[] = [
     { name: 'CONTROL_RANGES',         ranges: WC.CONTROL_RANGES },
-    { name: 'ZW_MARK_RANGES',         ranges: WC.ZW_MARK_RANGES },
-    { name: 'EAW_WIDE_FULL_RANGES',   ranges: WC.EAW_WIDE_FULL_RANGES },
+    { name: 'ZERO_WIDTH_RANGES',         ranges: WC.ZERO_WIDTH_RANGES },
+    { name: 'EAW_WIDE_RANGES',   ranges: WC.EAW_WIDE_RANGES },
     { name: 'EAW_AMBIGUOUS_RANGES',   ranges: WC.EAW_AMBIGUOUS_RANGES },
-    { name: 'EMOJI_V16_RANGES',       ranges: WC.EMOJI_V16_RANGES },
-    { name: 'EMOJI_V15_RANGES',       ranges: WC.EMOJI_V15_RANGES },
+    { name: 'VS16_CAN_WIDEN_RANGES',       ranges: WC.VS16_CAN_WIDEN_RANGES },
+    { name: 'VS15_CAN_NARROW_RANGES',       ranges: WC.VS15_CAN_NARROW_RANGES },
   ];
 
   it('consists primarily of disjoint tables', () => {
@@ -20,8 +20,8 @@ describe('unicode width tables', () => {
 
         // skip known non-disjoint cases
         const allowedDisjoint = [
-          ['EMOJI_V16_RANGES', 'EAW_AMBIGUOUS_RANGES'],
-          ['EMOJI_V15_RANGES', 'EAW_WIDE_FULL_RANGES'],
+          ['VS16_CAN_WIDEN_RANGES', 'EAW_AMBIGUOUS_RANGES'],
+          ['VS15_CAN_NARROW_RANGES', 'EAW_WIDE_RANGES'],
         ];
 
         if (allowedDisjoint.some(([n1, n2]) => (ti.name === n1 && tj.name === n2) || (ti.name === n2 && tj.name === n1))) {

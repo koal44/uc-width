@@ -96,6 +96,7 @@ export default defineConfig(
           requireLast: true,
         },
       }],
+      '@stylistic/semi': ['warn', 'always'],
     }
   },
   {

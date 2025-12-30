@@ -1,10 +1,11 @@
 // Auto-generated file. DO NOT EDIT BY HAND.
-// Source: scripts/gen-uc-tables.ts
-// gen-date=2025-12-10
+// Source: scripts/gen-tables.ts
+// gen-date=2025-12-30
 
 // Emoji ZWJ sequences [sequences=1614]
 // https://www.unicode.org/Public/UCD/latest/emoji/emoji-zwj-sequences.txt
-export const EMOJI_ZWJ_SEQ_RANGES: number[][] = [
+// Unicode 17.0 (2025-01-08, 04:57:12 GMT)
+export const EMOJI_ZWJ_SEQUENCES: number[][] = [
   [0x1f468, 0x200d, 0x2764, 0xfe0f, 0x200d, 0x1f468],
   [0x1f468, 0x200d, 0x2764, 0xfe0f, 0x200d, 0x1f48b, 0x200d, 0x1f468],
   [0x1f468, 0x200d, 0x1f466],

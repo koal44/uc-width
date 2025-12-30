@@ -27,7 +27,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "gen-tables": "vite-node scripts/gen-uc-tables.ts",
+    "gen-tables": "vite-node scripts/gen-tables.ts",
     "xterm-detect": "concurrently \"vite-node demo/xterm-ucs-detect/server.ts\" \"vite --config demo/xterm-ucs-detect/vite.config.ts\""
   },
   "exports": {
