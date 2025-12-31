@@ -2,47 +2,43 @@ import * as UC from './gen/wc-tables.js';
 import { graphemeStep, initialGraphemeState, type GraphemeState } from './grapheme.js';
 import { RangeTable, subtractRanges } from './range.js';
 
+/** Options controlling how specific code points are measured (cell width 0–2). Defaults via {@link ucWidthOptions}. */
 export type UcWidthOptions = {
-  /**
-   * Cell width to assign to NUL (U+0000).
-   * Typical choices: 0 (default), or 1 to make it visible.
-   */
+  /** NUL (U+0000): 0 => width 0 (default); 1 => width 1. */
   nul: 0 | 1;
 
-  /**
-   * Cell width to assign to C0/C1 control characters (GC=Cc).
-   * Typical choices: 0 (default) or 1 (to make them visible).
-   */
+  /** Controls (GC=Cc, excluding NUL): 0 => width 0 (default); 1 => width 1. */
   control: 0 | 1;
 
-  /**
-   * Cell width to assign to East Asian Ambiguous characters (EAW=A).
-   * 1 — Western terminals (default)
-   * 2 — CJK-style width
-   */
+  /** EAW Ambiguous (A): 1 => narrow (default); 2 => wide. */
   ambiguous: 1 | 2;
 
-  /**
-   * Allow VS15 (U+FE0E) to narrow certain emoji to width 1.
-   * 1 — allow VS15 to narrow certain emoji to 1 (default)
-   * 2 — never narrow via VS15
-   */
+  /** VS15 (U+FE0E): 1 => allow eligible emoji bases to narrow to 1 (default); 2 => ignore VS15 narrowing. */
   vs15: 1 | 2;
 };
 
+/** Opaque state for {@link ucWidthStep}. Compact (≈17 bits). Use the returned state as the input state for the next call. */
 export type UcWidthState = {
   clusterWidth: 0 | 1 | 2;    // current cluster width
   g: GraphemeState;
   m: MeasureState;
 };
 
+/** Result of {@link ucWidthStep} for a single code point. */
 export type UcWidthStepResult = {
-  shouldJoin: boolean;        // whether this cp should join the previous cluster
-  deltaWidth: number;         // desired cluster width change for this cp
-  state: UcWidthState;        // updated state
+  /** Whether the code point continues the previous grapheme cluster. */
+  shouldJoin: boolean;
+
+  /** Width (0–2) of the current cluster after consuming the code point. */
+  clusterWidth: 0 | 1 | 2;
+
+  /** Opaque state to pass to the next call to {@link ucWidthStep}. */
+  state: UcWidthState;
 };
 
 const UC_WIDTH_DEFAULTS: UcWidthOptions = { nul: 0, control: 0, ambiguous: 1, vs15: 1 };
+
+/** Returns {@link UcWidthOptions} by merging defaults with `overrides`. */
 export function ucWidthOptions(overrides: Partial<UcWidthOptions> = {}): UcWidthOptions {
   return { ...UC_WIDTH_DEFAULTS, ...overrides };
 }
@@ -84,6 +80,10 @@ const TABLES = {
   get emojiVs15Wide(): RangeTable { return _emojiVs15Table ??= new RangeTable(UC.VS15_CAN_NARROW_RANGES); },
 };
 
+/**
+ * Returns the total terminal cell width of `str`, accounting for grapheme clusters.
+ * For incremental measurement, use {@link ucWidthStep}.
+ */
 export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number {
   const fullOpts = ucWidthOptions(opts);
 
@@ -104,6 +104,10 @@ export function ucWidth(str: string, opts: Partial<UcWidthOptions> = {}): number
   return total;
 }
 
+/**
+ * For streaming text, returns whether `cp` joins the current grapheme cluster and the cluster width (0–2) after consuming it.
+ * Omit `state` at start-of-text (SOT) and feed `result.state` into the next call.
+ */
 export function ucWidthStep(cp: number, opts: UcWidthOptions, state?: UcWidthState): UcWidthStepResult {
   state ??= initialUcWidthState();
 
@@ -112,7 +116,7 @@ export function ucWidthStep(cp: number, opts: UcWidthOptions, state?: UcWidthSta
     const canWidenVs16 = cp === 0x23 || cp === 0x2A || (cp >= 0x30 && cp <= 0x39); // '#', '*', '0'..'9' (keycap bases)
     return {
       shouldJoin: false,
-      deltaWidth: 1,
+      clusterWidth: 1,
       state: {
         clusterWidth: 1,
         g: { ...initialGraphemeState(), started: true },
@@ -134,7 +138,7 @@ export function ucWidthStep(cp: number, opts: UcWidthOptions, state?: UcWidthSta
 
   return {
     shouldJoin: gResult.shouldJoin,
-    deltaWidth: mResult.deltaWidth,
+    clusterWidth,
     state: { clusterWidth, g: gResult.state, m: mResult.state },
   };
 }

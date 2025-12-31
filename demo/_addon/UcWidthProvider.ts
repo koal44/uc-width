@@ -10,15 +10,15 @@ export class UcWidthProvider implements IUnicodeVersionProvider {
     // stateless wcwidth(cp) can't account for ZWJ/VS16/combining; it's here only
     // because the interface asked for it. For tests, measure strings via ucWidth(str)
     // instead of single codepoints.
-    return ucWidthStep(cp, this.opts).state.clusterWidth;
+    return ucWidthStep(cp, this.opts).clusterWidth;
   }
 
   public charProperties(cp: number, preceding: number): number {
-    const prevState = unpackState(preceding);
-    const { shouldJoin, state } = ucWidthStep(cp, this.opts, prevState);
-    const stateValue = packState(state);
+    const inState = unpackState(preceding);
+    const { shouldJoin, clusterWidth, state: nextState } = ucWidthStep(cp, this.opts, inState);
+    const packedState = packState(nextState);
 
-    return UnicodeService.createPropertyValue(stateValue, state.clusterWidth, shouldJoin);
+    return UnicodeService.createPropertyValue(packedState, clusterWidth, shouldJoin);
   }
 }
 

@@ -29,8 +29,7 @@ function summarizeSteps(str: string, opts: Partial<UcWidthOptions> = {}) {
 
   return {
     shouldJoins: steps.map((r) => r.shouldJoin),
-    deltaWidths: steps.map((r) => r.deltaWidth),
-    clusterWidths: steps.map((r) => r.state.clusterWidth),
+    clusterWidths: steps.map((r) => r.clusterWidth),
   };
 }
 
@@ -155,13 +154,11 @@ describe('ucWidthStep()', () => {
   it('orphan FE0E/FE0F is inert', () => {
     let s = summarizeSteps('\uFE0E');
     expect(s.shouldJoins).toEqual([false]);
-    expect(s.deltaWidths).toEqual([0]);
     expect(s.clusterWidths).toEqual([0]);
     expect(ucWidth('\uFE0E')).toBe(0);
 
     s = summarizeSteps('\uFE0F');
     expect(s.shouldJoins).toEqual([false]);
-    expect(s.deltaWidths).toEqual([0]);
     expect(s.clusterWidths).toEqual([0]);
     expect(ucWidth('\uFE0F')).toBe(0);
   });
@@ -247,7 +244,6 @@ describe('grapheme segmentation (UAX #29) integration', () => {
     const s = summarizeSteps(str);
     // console.log(str, toCPString(str), s.shouldJoins);
     expect(s.shouldJoins).toEqual([false, true, true]);
-    expect(s.deltaWidths).toEqual([1, 1, 0]);
     expect(s.clusterWidths).toEqual([1, 2, 2]);
     expect(ucWidth(str)).toBe(2);
   });

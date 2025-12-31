@@ -2,7 +2,6 @@ export {
   ucWidth,
   ucWidthStep,
   ucWidthOptions,
-  initialUcWidthState,
 } from './uc-width.js';
 
 export type {
