@@ -2,8 +2,8 @@ import { Terminal } from '@xterm/xterm';
 import { AttachAddon } from '@xterm/addon-attach';
 import { FitAddon } from '@xterm/addon-fit';
 import { Unicode11Addon } from '@xterm/addon-unicode11';
-import { UnicodeGraphemesAddon } from '../../vendor/addon-unicode-graphemes/src/UnicodeGraphemesAddon';
-import { UcWidthAddon } from '../_addon/UcWidthAddon';
+import { UnicodeGraphemesAddon } from '../../vendor/addon-unicode-graphemes/src/UnicodeGraphemesAddon.js';
+import { UcWidthAddon } from '../_addon/UcWidthAddon.js';
 import '@xterm/xterm/css/xterm.css';
 
 type UcVersion = '6' | '11' | '15-graphemes' | '17';

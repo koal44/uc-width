@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { intersectRanges, type Range } from '../src/range';
-import * as WC from '../src/gen/wc-tables';
+import { intersectRanges, type Range } from '../src/range.js';
+import * as WC from '../src/gen/wc-tables.js';
 
 describe('unicode width tables', () => {
   const TABLES: { name: string; ranges: readonly Range[]; }[] = [

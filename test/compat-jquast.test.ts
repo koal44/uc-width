@@ -13,10 +13,10 @@
  */
 
 import { describe, expect, test } from 'vitest';
-import { ucWidth, type UcWidthOptions } from '../src/uc-width';
-import { EMOJI_ZWJ_SEQUENCES } from './gen/emoji-zwj-seq';
-import { EMOJI_VS_SEQUENCES } from './gen/emoji-vs-seq';
-import { hexToStr } from '../src/utils';
+import { ucWidth, type UcWidthOptions } from '../src/uc-width.js';
+import { EMOJI_ZWJ_SEQUENCES } from './gen/emoji-zwj-seq.js';
+import { EMOJI_VS_SEQUENCES } from './gen/emoji-vs-seq.js';
+import { hexToStr } from '../src/utils.js';
 
 function repeat<T>(pattern: T[], times: number): T[] {
   const out: T[] = [];

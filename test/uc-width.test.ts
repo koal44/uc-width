@@ -6,7 +6,7 @@ import {
   type UcWidthOptions,
   type UcWidthState,
   ucWidth,
-} from '../src/uc-width';
+} from '../src/uc-width.js';
 
 function runSteps(str: string, opts: Partial<UcWidthOptions> = {}): UcWidthStepResult[] {
   const fullOpts = ucWidthOptions(opts);

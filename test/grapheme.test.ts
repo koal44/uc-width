@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import * as GB from './gen/grapheme-break-test';
-import { fmtProps, getGraphemeProps, graphemeStep, type GraphemeState } from '../src/grapheme';
-import { hexToStr } from '../src/utils';
+import * as GB from './gen/grapheme-break-test.js';
+import { fmtProps, getGraphemeProps, graphemeStep, type GraphemeState } from '../src/grapheme.js';
+import { hexToStr } from '../src/utils.js';
 
 function fmtMark(m: number): string {
   if (m === GB.GB_BREAK) return '÷';

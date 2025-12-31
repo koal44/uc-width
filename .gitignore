@@ -6,3 +6,4 @@ dist/
 Thumbs.db
 scratch/
 .venv/
+*.tgz

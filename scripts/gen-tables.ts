@@ -2,9 +2,9 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
-import { normalizeRanges, subtractRanges } from '../src/range';
-import type { Range } from '../src/range';
-import { hexToStr } from '../src/utils';
+import { normalizeRanges, subtractRanges } from '../src/range.js';
+import type { Range } from '../src/range.js';
+import { hexToStr } from '../src/utils.js';
 
 type CPSeq = number[];
 type LineParserToRange = (line: string) => Range | null;
@@ -443,7 +443,7 @@ async function main() {
       const targetPath = resolve(process.cwd(), 'src/range');
       let importFrom = relative(dirname(outPath), targetPath).replace(/\\/g, '/');
       if (!importFrom.startsWith('.')) importFrom = `./${importFrom}`;
-      imports.push(`import type { Range } from '${importFrom}';`, '');
+      imports.push(`import type { Range } from '${importFrom}.js';`, '');
     }
 
     writeGenerated(outPath, [...header, ...imports, ...b.lines]);

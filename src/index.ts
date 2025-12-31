@@ -3,10 +3,10 @@ export {
   ucWidthStep,
   ucWidthOptions,
   initialUcWidthState,
-} from './uc-width';
+} from './uc-width.js';
 
 export type {
   UcWidthOptions,
   UcWidthState,
   UcWidthStepResult,
-} from './uc-width';
+} from './uc-width.js';

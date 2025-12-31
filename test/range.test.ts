@@ -5,7 +5,7 @@ import {
   normalizeRanges,
   subtractRanges,
   intersectRanges,
-} from '../src/range';
+} from '../src/range.js';
 
 describe('normalizeRanges', () => {
   it('merges overlapping and adjacent ranges and sorts them', () => {

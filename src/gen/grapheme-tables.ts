@@ -2,7 +2,7 @@
 // Source: scripts/gen-tables.ts
 // gen-date=2025-12-30
 
-import type { Range } from '../range';
+import type { Range } from '../range.js';
 
 // Grapheme_Cluster_Break=CR [ranges=1; codePoints=1]
 // https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/GraphemeBreakProperty.txt

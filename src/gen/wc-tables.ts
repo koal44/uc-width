@@ -2,7 +2,7 @@
 // Source: scripts/gen-tables.ts
 // gen-date=2025-12-30
 
-import type { Range } from '../range';
+import type { Range } from '../range.js';
 
 // C0/C1 control characters, GC=Cc [ranges=2; codePoints=65]
 // https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt

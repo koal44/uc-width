@@ -1,5 +1,5 @@
-import * as Tables from './gen/grapheme-tables';
-import { RangeTable } from './range';
+import * as Tables from './gen/grapheme-tables.js';
+import { RangeTable } from './range.js';
 
 const GCB = {
   Other: 0, // aka XX

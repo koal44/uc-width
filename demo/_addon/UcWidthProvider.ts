@@ -1,6 +1,6 @@
 import { type IUnicodeVersionProvider } from '@xterm/xterm';
-import { ucWidthOptions, ucWidthStep, type UcWidthState } from '../../src';
-import { UnicodeService } from './UnicodeService';
+import { ucWidthOptions, ucWidthStep, type UcWidthState } from '../../src/index.js';
+import { UnicodeService } from './UnicodeService.js';
 
 export class UcWidthProvider implements IUnicodeVersionProvider {
   private opts = ucWidthOptions({ vs15: 2 });

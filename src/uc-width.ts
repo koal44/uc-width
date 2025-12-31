@@ -1,6 +1,6 @@
-import * as UC from './gen/wc-tables';
-import { graphemeStep, initialGraphemeState, type GraphemeState } from './grapheme';
-import { RangeTable, subtractRanges } from './range';
+import * as UC from './gen/wc-tables.js';
+import { graphemeStep, initialGraphemeState, type GraphemeState } from './grapheme.js';
+import { RangeTable, subtractRanges } from './range.js';
 
 export type UcWidthOptions = {
   /**

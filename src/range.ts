@@ -1,4 +1,4 @@
-import { hexToStr } from './utils';
+import { hexToStr } from './utils.js';
 
 export type Range = { start: number; end: number; };
 

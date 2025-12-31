@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { initialUcWidthState, type UcWidthState } from '../src/uc-width';
-import { UnicodeService } from '../demo/_addon/UnicodeService';
-import { packState, unpackState } from '../demo/_addon/UcWidthProvider';
+import { initialUcWidthState, type UcWidthState } from '../src/uc-width.js';
+import { UnicodeService } from '../demo/_addon/UnicodeService.js';
+import { packState, unpackState } from '../demo/_addon/UcWidthProvider.js';
 
 function roundTrip(state: UcWidthState, width: 0 | 1 | 2, join: boolean): UcWidthState {
   const kind = packState(state);
