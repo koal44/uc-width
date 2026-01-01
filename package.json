@@ -1,14 +1,15 @@
 {
   "name": "uc-width",
-  "version": "0.0.1",
-  "description": "Unicode string width calculator for monospaced terminals, aligned with jquast/wcwidth behavior.",
+  "version": "0.1.0",
+  "description": "Unicode-aware terminal cell width engine: grapheme cluster boundaries + terminal-style cluster width.",
   "keywords": [
     "wcwidth",
     "unicode",
-    "string width",
-    "monospaced",
+    "grapheme",
+    "grapheme cluster",
     "terminal",
     "tty",
+    "string width",
     "east asian width",
     "emoji"
   ],
@@ -25,21 +26,34 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"import fs from 'node:fs'; fs.rmSync('dist',{recursive:true,force:true});\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "gen-tables": "vite-node scripts/gen-tables.ts",
-    "xterm-detect": "concurrently \"vite-node demo/xterm-ucs-detect/server.ts\" \"vite --config demo/xterm-ucs-detect/vite.config.ts\""
+    "xterm-detect": "concurrently \"vite-node demo/xterm-ucs-detect/server.ts\" \"vite --config demo/xterm-ucs-detect/vite.config.ts\"",
+    "prepublishOnly": "npm run test && npm run build"
   },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "type": "module",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@11.6.3",
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.6.1",
     "@types/express": "^5.0.6",
